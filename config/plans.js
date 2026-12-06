@@ -35,8 +35,8 @@ window.PRACTICEOS_PLANS = {
       ]
     },
     {
-      "id": "growth",
-      "name": "Growth",
+      "id": "pro",
+      "name": "Pro",
       "price": 97,
       "unit": "X,XXX MIN / MONTH",
       "who": "A practice that publishes every week.",
@@ -48,15 +48,15 @@ window.PRACTICEOS_PLANS = {
       "featured": true
     },
     {
-      "id": "scale",
-      "name": "Scale",
+      "id": "studio",
+      "name": "Studio",
       "price": 497,
       "unit": "XX,XXX MIN / MONTH",
-      "who": "Several programs running at once.",
+      "who": "Content done for you, every month.",
       "points": [
-        "Team seats",
-        "Higher 5-hour pace",
-        "Priority edit queue"
+        "Done-for-you Content Engine",
+        "A monthly session with us",
+        "Team seats"
       ]
     },
     {
@@ -64,10 +64,10 @@ window.PRACTICEOS_PLANS = {
       "name": "Max",
       "price": 997,
       "unit": "XX,XXX MIN / MONTH",
-      "who": "Heavy content and long hours.",
+      "who": "Studio with more capacity.",
       "points": [
+        "Everything in Studio",
         "Highest pace",
-        "Priority edits",
         "Longest weekly cap"
       ]
     },
@@ -75,7 +75,6 @@ window.PRACTICEOS_PLANS = {
       "id": "enterprise",
       "name": "Enterprise",
       "price": "custom",
-      "from": 2997,
       "unit": "UNLIMITED · FAIR PACE",
       "who": "Daily content and a custom setup, on contract.",
       "points": [

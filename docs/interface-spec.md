@@ -95,7 +95,7 @@ The first time someone signs in, open **Start here** focused, on top of the desk
 
 1. **Hero** (`SiteHero` + `LiveDesk`): kicker, "Your practice's growth, on one desk.", a one-paragraph lede, "Start free" and "See plans", the mono line "NO CARD · FREE MINUTES NEVER EXPIRE", and the italic aside. On the right, three real windows (one per layer) that visitors can drag.
 2. **Proof strip:** mechanics that are true by definition, or numbers that can be shown publicly. Never invented.
-3. **Plans:** the ladder (`PlanCard` ×6, Growth framed as "Most chosen"), then a line to Enterprise: "Need more? Talk to us."
+3. **Plans:** the ladder (`PlanCard` ×6, Pro framed as "Most chosen"), then a line to Enterprise: "Need more? Talk to us."
 4. **Add-ons:** one line per add-on and a pointer to Pricing.
 5. **Pace, in plain words:** two sentences and a link to the FAQ.
 6. **Use cases:** numbered stories with filters.
@@ -117,7 +117,7 @@ The first time someone signs in, open **Start here** focused, on top of the desk
 | Docs | One docs site. "API and MCP" is a category inside it, beside Getting started, Billing, Minutes and pace, and Troubleshooting. Same search bar, same category grid. |
 | Terms of Service | One page on Paper with sections: License Agreement (EULA), Return and Refund Policy, Fair Use Policy (the legal name for pace), accounts and payment, liability, governing law, termination. Existing routes such as `/return-policy` and `/licensing-agreement` redirect to their section. |
 | Privacy Policy | One page on Paper |
-| Earn 30% | Affiliate sign-up and terms |
+| Referrals | Affiliate sign-up and terms |
 
 Every legal page goes through attorney review before it is published.
 

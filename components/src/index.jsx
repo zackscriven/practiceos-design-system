@@ -4,4 +4,5 @@ import * as data from './data.jsx';
 import * as site from './site.jsx';
 import * as demo from './demo.jsx';
 import * as app from './app.jsx';
-window.PracticeOS = Object.assign(window.PracticeOS || {}, core, shell, data, site, demo, app);
+import * as client from './client.jsx';
+window.PracticeOS = Object.assign(window.PracticeOS || {}, core, shell, data, site, demo, app, client);

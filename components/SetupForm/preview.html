@@ -1,0 +1,15 @@
+<!-- @dsCard group="Windows" height=640 width=720 subtitle="Step cards, tick boxes, and the business-details line" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SetupForm — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById("root")).render(
+h('div',{className:'pos-pad'},h(P.SetupForm,{steps:[{title:'Business profile',done:true,fields:[{key:'name',label:'Business name',placeholder:'Your practice or company'},{key:'site',label:'Website',placeholder:'yourpractice.com'}]},{title:'Who approves clips',fields:[{key:'a',label:'Approver one reviews every clip',kind:'tick'},{key:'b',label:'Auto-approve if nobody replies',kind:'tick'}]}],values:{name:'Example Practice',a:true}}))
+);
+</script>
+</body>
+</html>

@@ -367,3 +367,52 @@ body { margin: 0; background: var(--desk); color: var(--text); font-family: var(
 .pos-prose a { color: var(--signal); text-underline-offset: 3px; }
 .pos-prose .pos-box { margin: 0 0 var(--space-6); }
 @container (max-width: 600px) { .pos-prose { padding-left: var(--space-4); padding-right: var(--space-4); } }
+
+/* ---------- Client pieces: ReviewCard, PickList, SignInPanel, AccountMenu, ClientSwitcher, SetupForm ---------- */
+.pos-review { background: var(--well); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 18px; }
+.pos-review__title { margin: 0 0 var(--space-1); font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; }
+.pos-review__meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-muted); margin-bottom: var(--space-3); }
+.pos-review__media { border: 1px solid var(--hairline); border-radius: var(--radius-md); overflow: hidden; margin-bottom: var(--space-3); }
+.pos-review__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 14px; }
+.pos-review__actions .pos-btn { flex: 1; min-width: 140px; min-height: 48px; }
+.pos-review__status { border: 1px solid var(--hairline); border-radius: var(--radius-md); background: var(--window); padding: 12px 14px; margin-top: 14px; font-size: 15px; }
+.pos-review__status b { display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.pos-review__status b::before { content: "\25CF"; margin-right: .6em; font-size: .85em; }
+.pos-review__status[data-state="sent"] b { color: var(--text-muted); }
+.pos-review__status[data-state="applied"] { border-color: var(--signal); }
+.pos-review__status[data-state="applied"] b { color: var(--signal-strong); }
+.pos-review__status[data-state="refused"] { border-color: var(--status-alert); }
+.pos-review__status[data-state="refused"] b { color: var(--status-alert); }
+.pos-review__note { font-size: 14px; line-height: 20px; color: var(--text-muted); margin-top: var(--space-2); }
+
+.pos-pick { list-style: none; margin: 0; padding: 0; border: 1px solid var(--hairline); border-radius: var(--radius-md); }
+.pos-pick__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: 12px 14px; border-bottom: 1px solid var(--hairline); }
+.pos-pick__item:last-child { border-bottom: 0; }
+.pos-pick__text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 220px; }
+.pos-pick__title { font-weight: 800; }
+.pos-pick__meta, .pos-pick__done { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-muted); }
+.pos-pick__actions { display: flex; gap: var(--space-2); }
+.pos-pick__empty { text-align: center; color: var(--text-muted); padding: 36px 12px; }
+
+.pos-signin { max-width: 440px; width: 100%; margin: 0 auto; }
+.pos-signin__h { font-size: 25px; line-height: 32px; font-weight: 800; letter-spacing: -.01em; margin: 4px 0 6px; }
+.pos-signin__lead { color: var(--text-muted); margin: 0 0 18px; }
+.pos-signin__card { display: flex; flex-direction: column; gap: var(--space-3); background: var(--window); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 22px; }
+.pos-signin__code { letter-spacing: .3em; font-family: var(--font-mono); font-size: 22px; text-align: center; width: 100%; box-sizing: border-box; }
+.pos-signin__err { color: var(--status-alert); font-size: 14px; font-weight: 700; min-height: 1.2em; }
+.pos-signin__hint { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 8px 0 0; }
+
+.pos-acct__btn { cursor: pointer; border: 0; }
+.pos-acct__pop { right: 0; top: calc(100% + 8px); min-width: 240px; display: flex; flex-direction: column; gap: var(--space-2); }
+.pos-acct__email { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--text-muted); overflow-wrap: anywhere; }
+.pos-switch { height: 32px; padding: 0 8px; font-size: 14px; max-width: 160px; }
+
+.pos-setup__note { font-size: 14px; line-height: 20px; color: var(--text-muted); margin: 0 0 var(--space-4); }
+.pos-setup__card { display: flex; flex-direction: column; gap: var(--space-4); background: var(--well); border: 1px solid var(--hairline); border-radius: var(--radius-lg); padding: 18px; margin: 0 0 var(--space-3); }
+.pos-setup__step { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.pos-setup__step[data-done="true"] { color: var(--signal-strong); }
+.pos-setup__title { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; }
+.pos-setup__tick { display: flex; gap: var(--space-3); align-items: flex-start; cursor: pointer; }
+.pos-setup__tick input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--signal); }
+.pos-setup__foot { display: flex; align-items: center; gap: var(--space-3); }
+.pos-setup__saved { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal-strong); }

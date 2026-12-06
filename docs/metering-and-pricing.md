@@ -41,8 +41,8 @@ The Minutes chip turns Peach when the balance runs low (the threshold is set in 
 |---|---|---|
 | Free | 1 rendered clip | TBD |
 | Starter | TBD | TBD |
-| Growth | TBD | TBD |
-| Scale | TBD | TBD |
+| Pro | TBD | TBD |
+| Studio | TBD | TBD |
 | Max | TBD | TBD |
 | Enterprise | custom | custom |
 
@@ -54,13 +54,13 @@ Set these from real costs before launch.
 |---|---|---|
 | Free | $0 | Entry. A small grant of free minutes that never expires. No card. |
 | Starter | $27 / mo | A solo practice on a budget. Gets most people into a paid account. |
-| Growth | $97 / mo | **Most chosen**, framed. |
-| Scale | $497 / mo | Fills the gap: makes $97 feel small and $997 feel reasonable. |
-| Max | $997 / mo | Heavy content and long hours every month. |
-| Enterprise | from about $2,997 / mo, contract | "Talk to us." Unlimited at a fair pace, daily content, custom setup. |
+| Pro | $97 / mo | **Most chosen**, framed. |
+| Studio | $497 / mo | The done-for-you Content Engine, with a monthly session. Makes $97 feel small and $997 feel reasonable. |
+| Max | $997 / mo | Studio with more capacity. |
+| Enterprise | Contract, no listed price | "Talk to us." Unlimited at a fair pace, daily content, custom setup. |
 
 - Each card shows the one number that changes (minutes a month), a one-line audience, and three points.
-- Monthly plans have no contract and can be cancelled any time from Billing.
+- Plans are monthly only. They have no contract and can be cancelled any time from Billing.
 - Free and every rung open every window. What changes is the grant and the pace.
 
 ## Add-ons
@@ -75,7 +75,7 @@ The shape of this model (one visible unit, charge on finished work, a rolling co
 
 ## Referral
 
-The referral commission is 30% on paid customers, shown as "Earn 30%" in the footer and the account menu. Its length (first payment, 12 months or lifetime) is not decided yet.
+The referral commission is 30% on paid customers, shown as "Referrals" in the footer and the account menu. Its length (first payment, 12 months or lifetime) is not decided yet.
 
 ## Where "buy more" appears
 

@@ -25,9 +25,9 @@ const plan = { plan: 'Free', note: 'FREE MINUTES NEVER EXPIRE · A PLAN ADDS A M
 const plans = [
   { name: 'Free', price: '$0', per: '', unit: 'XX MIN · ONE TIME', who: 'Try every window. No card.', points: ['Free minutes never expire', 'Every window on your desk', 'Upgrade when you need to'], cta: 'Start free' },
   { name: 'Starter', price: '$XX', unit: 'XXX MIN / MONTH', who: 'A solo practice on a budget.', points: ['Monthly minute grant', 'Weekly call replays', 'Add-ons by the minute'] },
-  { name: 'Growth', price: '$XX', unit: 'X,XXX MIN / MONTH', who: 'A practice that publishes every week.', points: ['Bigger grant, faster pace', 'Live seat on the weekly call', 'Priority edit queue'], featured: true },
-  { name: 'Scale', price: '$XXX', unit: 'XX,XXX MIN / MONTH', who: 'Several programs running at once.', points: ['Team seats', 'Higher 5-hour pace', 'Priority edit queue'] },
-  { name: 'Max', price: '$XXX', unit: 'XX,XXX MIN / MONTH', who: 'Heavy content and long hours.', points: ['Highest pace', 'Priority edits', 'Longest weekly cap'] },
+  { name: 'Pro', price: '$XX', unit: 'X,XXX MIN / MONTH', who: 'A practice that publishes every week.', points: ['Bigger grant, faster pace', 'Live seat on the weekly call', 'Priority edit queue'], featured: true },
+  { name: 'Studio', price: '$XXX', unit: 'XX,XXX MIN / MONTH', who: 'Content done for you, every month.', points: ['Done-for-you Content Engine', 'A monthly session with us', 'Team seats'] },
+  { name: 'Max', price: '$XXX', unit: 'XX,XXX MIN / MONTH', who: 'Studio with more capacity.', points: ['Everything in Studio', 'Highest pace', 'Longest weekly cap'] },
   { name: 'Enterprise', price: 'Custom', per: '', unit: 'UNLIMITED · FAIR PACE', who: 'Daily content and a custom setup, on contract.', points: ['Custom pace windows', 'Dedicated producer', 'Quoted per contract'], cta: 'Talk to us' },
 ];
 
@@ -200,11 +200,15 @@ export const demo = {
     { id: 'weekly-call', title: 'Weekly Call', chip: 'WC', layer: 'human', path: '/desk/weekly-call', tabs: ['Next call', 'Replays'], render: WeeklyCall, x: 696, y: 16, w: 432, h: 360, z: 3 },
     { id: 'start', title: 'Start here', chip: '01', layer: 'human', path: '/desk/start', render: () => <StartHere />, x: 200, y: 60, w: 520, h: 460, open: false, z: 1 },
   ],
-  heroWindows: () => [
-    { id: 'ce', title: 'Content Engine', layer: 'system', x: 0, y: 0, w: 376, h: 280, z: 1, render: () => (
+  heroWindows: () => {
+    // On a phone the stage is narrow: fit the three windows inside it instead of cropping them.
+    const avail = typeof window !== 'undefined' && window.innerWidth < 640 ? Math.max(240, window.innerWidth - 88) : 0;
+    const fit = (w) => (avail ? Math.min(w, avail) : w);
+    return [
+    { id: 'ce', title: 'Content Engine', layer: 'system', x: 0, y: 0, w: fit(376), h: 280, z: 1, render: () => (
       <div className="pos-col"><Kicker>Usage · this period</Kicker><UsageChart data={usage} compact height={80} /></div>
     ) },
-    { id: 'core', title: 'Practice Core', layer: 'foundation', x: 24, y: 264, w: 296, h: 200, z: 2, render: () => (
+    { id: 'core', title: 'Practice Core', layer: 'foundation', x: avail ? Math.min(24, avail - fit(296)) : 24, y: avail ? 150 : 264, w: fit(296), h: 200, z: 2, render: () => (
       <div className="pos-col" style={{ gap: 12 }}>
         <Kicker>Minutes left</Kicker>
         <div className="pos-stat__value">412<small>MIN</small></div>
@@ -212,7 +216,7 @@ export const demo = {
         <span className="pos-meter__value">300 GRANT · 112 TO KEEP</span>
       </div>
     ) },
-    { id: 'wc', title: 'Weekly Call', layer: 'human', x: 200, y: 136, w: 340, h: 232, z: 3, render: () => (
+    { id: 'wc', title: 'Weekly Call', layer: 'human', x: avail ? avail - fit(340) : 200, y: avail ? 236 : 136, w: fit(340), h: avail ? 228 : 232, z: 3, render: () => (
       <div className="pos-col" style={{ gap: 10 }}>
         <Kicker pip="accent">Next call</Kicker>
         <span className="heading">Growth Call</span>
@@ -220,5 +224,6 @@ export const demo = {
         <div className="pos-row"><Button variant="primary" size="sm">Join call</Button><Button variant="secondary" size="sm">Add to calendar</Button></div>
       </div>
     ) },
-  ],
+  ];
+  },
 };
