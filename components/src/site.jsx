@@ -100,7 +100,7 @@ export function ClosingBand({ title = 'Start on the free plan.', lede = 'Free mi
   );
 }
 
-export function SiteFooter({ columns = { Product: ['Pricing', 'How it works', 'Use cases', 'FAQ'], Resources: ['Docs', 'API and MCP', 'Earn 30%', 'Log in'], Legal: ['Terms of Service', 'Privacy Policy', 'Return Policy', 'License Agreement'] }, fine = '© 2026 Private Practice Collective LLC · Salt Lake City, Utah' }) {
+export function SiteFooter({ columns = { Product: ['Pricing', 'How it works', 'Use cases', 'FAQ'], Resources: ['Docs', 'API and MCP', 'Referrals', 'Log in'], Legal: ['Terms of Service', 'Privacy Policy', 'Return Policy', 'License Agreement'] }, fine = '© 2026 Private Practice Collective LLC · Salt Lake City, Utah' }) {
   return (
     <div className="pos-site">
       <footer className="pos-wrap pos-footer">

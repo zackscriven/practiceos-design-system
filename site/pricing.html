@@ -19,7 +19,6 @@
   var P = window.PracticeOS, h = React.createElement;
   var cfg = window.PRACTICEOS_PLANS;
   var plans = P.plansFromConfig(cfg);
-  var ent = cfg.plans.filter(function (p) { return p.price === 'custom'; })[0];
   var nav = [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: 'index.html#how' }, { label: 'FAQ', href: 'index.html#faq' }, { label: 'Docs', href: '#' }];
 
   function Page() {
@@ -27,8 +26,7 @@
     return h(React.Fragment, null,
       h(P.SiteNav, { links: nav, current: 'Pricing', home: 'index.html' }),
       h(P.Section, { kicker: 'Pricing', title: 'One unit, six rungs.', lede: 'Everything is metered in minutes of finished work. Free minutes never expire.' },
-        h(P.Ladder, { plans: plans }),
-        ent && ent.from ? h('div', { style: { marginTop: 16 } }, h(P.Box, { kicker: 'Enterprise' }, 'From about $' + ent.from.toLocaleString('en-US') + ' a month, on contract. Talk to us.')) : null),
+        h(P.Ladder, { plans: plans })),
       h(P.Section, { kicker: 'Add-ons', title: 'Need more minutes?', lede: 'Sold per minute at one flat rate, on any paid plan. The slider sets volume, never the rate.' },
         h(P.UnitSlider, { label: cfg.addons[0].label, steps: cfg.addons[0].steps, locked: true })),
       h(P.Section, { kicker: 'Pace', title: 'Pace, in plain words.', lede: 'Pace keeps the system quick for everyone. If you reach it, you cool down for a short while. Waiting is never charged.' }),

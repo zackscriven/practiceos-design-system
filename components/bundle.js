@@ -356,7 +356,7 @@
   var DeskContext = React2.createContext({ open: () => {
   } });
   var useDesk = () => React2.useContext(DeskContext);
-  function Desk({ windows, pace, minutes, account, onCommand, footLinks = ["Docs", "Earn 30%", "Terms", "Privacy"], emptyText = "Nothing open. Pick something from the Stack, or type / below." }) {
+  function Desk({ windows, pace, minutes, account, onCommand, footLinks = ["Docs", "Referrals", "Terms", "Privacy"], emptyText = "Nothing open. Pick something from the Stack, or type / below." }) {
     const { areaRef, wins, focused, raise, windowProps } = useWindows(windows);
     const inputRef = React2.useRef(null);
     React2.useEffect(() => {
@@ -609,7 +609,7 @@
   function ClosingBand({ title = "Start on the free plan.", lede = "Free minutes never expire. Add a plan when the work outgrows them.", cta = "Start free" }) {
     return /* @__PURE__ */ React4.createElement("div", { className: "pos-band" }, /* @__PURE__ */ React4.createElement("h2", null, title), /* @__PURE__ */ React4.createElement("p", null, lede), /* @__PURE__ */ React4.createElement(Button, { variant: "primary", size: "lg" }, cta));
   }
-  function SiteFooter({ columns = { Product: ["Pricing", "How it works", "Use cases", "FAQ"], Resources: ["Docs", "API and MCP", "Earn 30%", "Log in"], Legal: ["Terms of Service", "Privacy Policy", "Return Policy", "License Agreement"] }, fine = "© 2026 Private Practice Collective LLC · Salt Lake City, Utah" }) {
+  function SiteFooter({ columns = { Product: ["Pricing", "How it works", "Use cases", "FAQ"], Resources: ["Docs", "API and MCP", "Referrals", "Log in"], Legal: ["Terms of Service", "Privacy Policy", "Return Policy", "License Agreement"] }, fine = "© 2026 Private Practice Collective LLC · Salt Lake City, Utah" }) {
     return /* @__PURE__ */ React4.createElement("div", { className: "pos-site" }, /* @__PURE__ */ React4.createElement("footer", { className: "pos-wrap pos-footer" }, /* @__PURE__ */ React4.createElement("div", { className: "pos-footer__grid" }, /* @__PURE__ */ React4.createElement("div", { className: "pos-col", style: { gap: 14 } }, /* @__PURE__ */ React4.createElement(Logo, { size: "md" }), /* @__PURE__ */ React4.createElement("p", { style: { margin: 0, maxWidth: 300, fontSize: 15, lineHeight: "24px", fontWeight: 600, color: "var(--text-muted)" } }, "Content, launches, ads and a weekly call, on one desk. Metered by the minute.")), Object.entries(columns).map(([h, ls]) => /* @__PURE__ */ React4.createElement("nav", { key: h, "aria-label": h }, /* @__PURE__ */ React4.createElement("h3", null, /* @__PURE__ */ React4.createElement(Kicker, null, h)), /* @__PURE__ */ React4.createElement("ul", null, ls.map(asLink).map((l) => /* @__PURE__ */ React4.createElement("li", { key: l.label }, /* @__PURE__ */ React4.createElement("a", { href: l.href }, l.label))))))), /* @__PURE__ */ React4.createElement("div", { className: "pos-footer__fine" }, /* @__PURE__ */ React4.createElement("span", null, fine), /* @__PURE__ */ React4.createElement("span", null, "support@practiceos.site"))));
   }
   function CookieBar({ onCustomise, onReject, onAccept }) {
@@ -645,9 +645,9 @@
   var plans = [
     { name: "Free", price: "$0", per: "", unit: "XX MIN · ONE TIME", who: "Try every window. No card.", points: ["Free minutes never expire", "Every window on your desk", "Upgrade when you need to"], cta: "Start free" },
     { name: "Starter", price: "$XX", unit: "XXX MIN / MONTH", who: "A solo practice on a budget.", points: ["Monthly minute grant", "Weekly call replays", "Add-ons by the minute"] },
-    { name: "Growth", price: "$XX", unit: "X,XXX MIN / MONTH", who: "A practice that publishes every week.", points: ["Bigger grant, faster pace", "Live seat on the weekly call", "Priority edit queue"], featured: true },
-    { name: "Scale", price: "$XXX", unit: "XX,XXX MIN / MONTH", who: "Several programs running at once.", points: ["Team seats", "Higher 5-hour pace", "Priority edit queue"] },
-    { name: "Max", price: "$XXX", unit: "XX,XXX MIN / MONTH", who: "Heavy content and long hours.", points: ["Highest pace", "Priority edits", "Longest weekly cap"] },
+    { name: "Pro", price: "$XX", unit: "X,XXX MIN / MONTH", who: "A practice that publishes every week.", points: ["Bigger grant, faster pace", "Live seat on the weekly call", "Priority edit queue"], featured: true },
+    { name: "Studio", price: "$XXX", unit: "XX,XXX MIN / MONTH", who: "Content done for you, every month.", points: ["Done-for-you Content Engine", "A monthly session with us", "Team seats"] },
+    { name: "Max", price: "$XXX", unit: "XX,XXX MIN / MONTH", who: "Studio with more capacity.", points: ["Everything in Studio", "Highest pace", "Longest weekly cap"] },
     { name: "Enterprise", price: "Custom", per: "", unit: "UNLIMITED · FAIR PACE", who: "Daily content and a custom setup, on contract.", points: ["Custom pace windows", "Dedicated producer", "Quoted per contract"], cta: "Talk to us" }
   ];
   var paceMeters = [
@@ -772,11 +772,15 @@
       { id: "weekly-call", title: "Weekly Call", chip: "WC", layer: "human", path: "/desk/weekly-call", tabs: ["Next call", "Replays"], render: WeeklyCall, x: 696, y: 16, w: 432, h: 360, z: 3 },
       { id: "start", title: "Start here", chip: "01", layer: "human", path: "/desk/start", render: () => /* @__PURE__ */ React5.createElement(StartHere, null), x: 200, y: 60, w: 520, h: 460, open: false, z: 1 }
     ],
-    heroWindows: () => [
-      { id: "ce", title: "Content Engine", layer: "system", x: 0, y: 0, w: 376, h: 280, z: 1, render: () => /* @__PURE__ */ React5.createElement("div", { className: "pos-col" }, /* @__PURE__ */ React5.createElement(Kicker, null, "Usage · this period"), /* @__PURE__ */ React5.createElement(UsageChart, { data: usage, compact: true, height: 80 })) },
-      { id: "core", title: "Practice Core", layer: "foundation", x: 24, y: 264, w: 296, h: 200, z: 2, render: () => /* @__PURE__ */ React5.createElement("div", { className: "pos-col", style: { gap: 12 } }, /* @__PURE__ */ React5.createElement(Kicker, null, "Minutes left"), /* @__PURE__ */ React5.createElement("div", { className: "pos-stat__value" }, "412", /* @__PURE__ */ React5.createElement("small", null, "MIN")), /* @__PURE__ */ React5.createElement("div", { className: "pos-segbar", role: "img", "aria-label": "300 plan grant, 112 yours to keep" }, /* @__PURE__ */ React5.createElement("span", { style: { flex: 300, background: "var(--chart-charged)" } }), /* @__PURE__ */ React5.createElement("span", { style: { flex: 112, background: "var(--chart-free)" } })), /* @__PURE__ */ React5.createElement("span", { className: "pos-meter__value" }, "300 GRANT · 112 TO KEEP")) },
-      { id: "wc", title: "Weekly Call", layer: "human", x: 200, y: 136, w: 340, h: 232, z: 3, render: () => /* @__PURE__ */ React5.createElement("div", { className: "pos-col", style: { gap: 10 } }, /* @__PURE__ */ React5.createElement(Kicker, { pip: "accent" }, "Next call"), /* @__PURE__ */ React5.createElement("span", { className: "heading" }, "Growth Call"), /* @__PURE__ */ React5.createElement("span", { className: "pos-meter__value" }, "WEDNESDAYS · BRING ONE QUESTION"), /* @__PURE__ */ React5.createElement("div", { className: "pos-row" }, /* @__PURE__ */ React5.createElement(Button, { variant: "primary", size: "sm" }, "Join call"), /* @__PURE__ */ React5.createElement(Button, { variant: "secondary", size: "sm" }, "Add to calendar"))) }
-    ]
+    heroWindows: () => {
+      const avail = typeof window !== "undefined" && window.innerWidth < 640 ? Math.max(240, window.innerWidth - 88) : 0;
+      const fit = (w) => avail ? Math.min(w, avail) : w;
+      return [
+        { id: "ce", title: "Content Engine", layer: "system", x: 0, y: 0, w: fit(376), h: 280, z: 1, render: () => /* @__PURE__ */ React5.createElement("div", { className: "pos-col" }, /* @__PURE__ */ React5.createElement(Kicker, null, "Usage · this period"), /* @__PURE__ */ React5.createElement(UsageChart, { data: usage, compact: true, height: 80 })) },
+        { id: "core", title: "Practice Core", layer: "foundation", x: avail ? Math.min(24, avail - fit(296)) : 24, y: avail ? 150 : 264, w: fit(296), h: 200, z: 2, render: () => /* @__PURE__ */ React5.createElement("div", { className: "pos-col", style: { gap: 12 } }, /* @__PURE__ */ React5.createElement(Kicker, null, "Minutes left"), /* @__PURE__ */ React5.createElement("div", { className: "pos-stat__value" }, "412", /* @__PURE__ */ React5.createElement("small", null, "MIN")), /* @__PURE__ */ React5.createElement("div", { className: "pos-segbar", role: "img", "aria-label": "300 plan grant, 112 yours to keep" }, /* @__PURE__ */ React5.createElement("span", { style: { flex: 300, background: "var(--chart-charged)" } }), /* @__PURE__ */ React5.createElement("span", { style: { flex: 112, background: "var(--chart-free)" } })), /* @__PURE__ */ React5.createElement("span", { className: "pos-meter__value" }, "300 GRANT · 112 TO KEEP")) },
+        { id: "wc", title: "Weekly Call", layer: "human", x: avail ? avail - fit(340) : 200, y: avail ? 236 : 136, w: fit(340), h: avail ? 228 : 232, z: 3, render: () => /* @__PURE__ */ React5.createElement("div", { className: "pos-col", style: { gap: 10 } }, /* @__PURE__ */ React5.createElement(Kicker, { pip: "accent" }, "Next call"), /* @__PURE__ */ React5.createElement("span", { className: "heading" }, "Growth Call"), /* @__PURE__ */ React5.createElement("span", { className: "pos-meter__value" }, "WEDNESDAYS · BRING ONE QUESTION"), /* @__PURE__ */ React5.createElement("div", { className: "pos-row" }, /* @__PURE__ */ React5.createElement(Button, { variant: "primary", size: "sm" }, "Join call"), /* @__PURE__ */ React5.createElement(Button, { variant: "secondary", size: "sm" }, "Add to calendar"))) }
+      ];
+    }
   };
 
   // components/src/app.jsx
@@ -830,6 +834,52 @@
     });
   }
 
+  // components/src/client.jsx
+  var client_exports = {};
+  __export(client_exports, {
+    AccountMenu: () => AccountMenu2,
+    ClientSwitcher: () => ClientSwitcher,
+    PickList: () => PickList,
+    ReviewCard: () => ReviewCard,
+    SetupForm: () => SetupForm,
+    SignInPanel: () => SignInPanel
+  });
+  var React7 = window.React;
+  var STATE_COPY = {
+    sent: ["Sent. Waiting for PracticeOS to record it.", "This usually takes a minute or two."],
+    applied: ["Recorded in PracticeOS", ""],
+    refused: ["PracticeOS did not record this.", "Nothing was changed. You can try again."]
+  };
+  function ReviewCard({ title, meta = [], media, approveLabel = "Approve", changesLabel = "Request changes", state, detail, note, busy, onApprove, onRequestChanges }) {
+    const [copy, extra] = state ? STATE_COPY[state] : [];
+    return /* @__PURE__ */ React7.createElement("div", { className: "pos-review", "data-state": state || void 0 }, /* @__PURE__ */ React7.createElement("h3", { className: "pos-review__title" }, title), meta.length > 0 && /* @__PURE__ */ React7.createElement("div", { className: "pos-review__meta" }, meta.join(" · ")), media && /* @__PURE__ */ React7.createElement("div", { className: "pos-review__media" }, media), state ? /* @__PURE__ */ React7.createElement("div", { className: "pos-review__status", role: "status", "data-state": state }, /* @__PURE__ */ React7.createElement("b", null, copy), detail || extra) : /* @__PURE__ */ React7.createElement("div", { className: "pos-review__actions" }, /* @__PURE__ */ React7.createElement(Button, { variant: "primary", disabled: busy, onClick: onApprove }, approveLabel), /* @__PURE__ */ React7.createElement(Button, { variant: "secondary", disabled: busy, onClick: onRequestChanges }, changesLabel)), note && /* @__PURE__ */ React7.createElement("div", { className: "pos-review__note" }, note));
+  }
+  function PickList({ items, makeLabel = "Make this clip", dropLabel = "Drop it", empty = "No clip ideas waiting.", onMake, onDrop }) {
+    if (!items || !items.length) return /* @__PURE__ */ React7.createElement("div", { className: "pos-pick__empty" }, empty);
+    return /* @__PURE__ */ React7.createElement("ul", { className: "pos-pick" }, items.map((it) => /* @__PURE__ */ React7.createElement("li", { key: it.id, className: "pos-pick__item", "data-state": it.state || void 0 }, /* @__PURE__ */ React7.createElement("div", { className: "pos-pick__text" }, /* @__PURE__ */ React7.createElement("span", { className: "pos-pick__title" }, it.title), it.meta && /* @__PURE__ */ React7.createElement("span", { className: "pos-pick__meta" }, it.meta)), it.state ? /* @__PURE__ */ React7.createElement("span", { className: "pos-pick__done" }, it.state) : /* @__PURE__ */ React7.createElement("div", { className: "pos-pick__actions" }, /* @__PURE__ */ React7.createElement(Button, { variant: "primary", size: "sm", onClick: () => onMake && onMake(it.id) }, makeLabel), /* @__PURE__ */ React7.createElement(Button, { variant: "quiet", size: "sm", onClick: () => onDrop && onDrop(it.id) }, dropLabel)))));
+  }
+  function SignInPanel({ step = "email", email = "", error, busy, kicker = "PracticeOS private beta", invitationNote = "Access is by invitation. If your email is not recognised yet, write to us and we will add you.", onEmail, onCode, onBack }) {
+    const [em, setEm] = React7.useState(email);
+    const [code, setCode] = React7.useState("");
+    const isCode = step === "code";
+    const submit = () => isCode ? onCode && onCode(code.replace(/\D/g, "")) : onEmail && onEmail(em.trim());
+    return /* @__PURE__ */ React7.createElement("div", { className: "pos-signin" }, /* @__PURE__ */ React7.createElement(Kicker, { tone: "signal" }, kicker), /* @__PURE__ */ React7.createElement("h1", { className: "pos-signin__h" }, isCode ? "Check your email" : "Sign in"), /* @__PURE__ */ React7.createElement("p", { className: "pos-signin__lead" }, isCode ? `If ${email || "that address"} has an invitation, a sign-in email is on its way. Tap the link in it, or enter the code if it shows one.` : "Use the email address your invitation was sent to."), /* @__PURE__ */ React7.createElement("div", { className: "pos-signin__card" }, isCode ? /* @__PURE__ */ React7.createElement("input", { className: "pos-input pos-signin__code", inputMode: "numeric", autoComplete: "one-time-code", maxLength: 8, placeholder: "••••••", "aria-label": "Sign-in code", value: code, onChange: (e) => setCode(e.target.value), onKeyDown: (e) => e.key === "Enter" && submit() }) : /* @__PURE__ */ React7.createElement(Field, { label: "Email", type: "email", placeholder: "name@yourpractice.com", value: em, onChange: (e) => setEm(e.target.value), onKeyDown: (e) => e.key === "Enter" && submit() }), /* @__PURE__ */ React7.createElement(Button, { variant: "primary", disabled: busy, onClick: submit }, isCode ? "Sign in" : "Email me a code"), isCode && /* @__PURE__ */ React7.createElement(Button, { variant: "quiet", onClick: onBack }, "Use a different email"), /* @__PURE__ */ React7.createElement("div", { className: "pos-signin__err", role: "alert" }, error || "")), !isCode && /* @__PURE__ */ React7.createElement("p", { className: "pos-signin__hint" }, invitationNote));
+  }
+  function AccountMenu2({ initial = "?", email, client, manageLabel = "Manage subscription", signOutLabel = "Sign out", onManage, onSignOut }) {
+    const { open, setOpen, ref } = usePopover();
+    return /* @__PURE__ */ React7.createElement("span", { className: "pos-anchor", ref }, /* @__PURE__ */ React7.createElement("button", { type: "button", className: "pos-chip pos-acct__btn", "aria-haspopup": "menu", "aria-expanded": String(open), "aria-label": "Account menu", onClick: () => setOpen(!open) }, initial), open && /* @__PURE__ */ React7.createElement("div", { className: "pos-pop pos-acct__pop", role: "menu" }, email && /* @__PURE__ */ React7.createElement("div", { className: "pos-acct__email" }, email), client && /* @__PURE__ */ React7.createElement("div", null, client), /* @__PURE__ */ React7.createElement(Button, { variant: "secondary", onClick: onManage }, manageLabel), /* @__PURE__ */ React7.createElement(Button, { variant: "quiet", onClick: onSignOut }, signOutLabel)));
+  }
+  function ClientSwitcher({ clients, value, onChange }) {
+    if (!clients || clients.length < 2) return null;
+    return /* @__PURE__ */ React7.createElement("select", { className: "pos-input pos-switch", "aria-label": "Client", value, onChange: (e) => onChange && onChange(e.target.value) }, clients.map((c) => /* @__PURE__ */ React7.createElement("option", { key: c.key, value: c.key }, c.label)));
+  }
+  function SetupForm({ steps, values = {}, onChange, note = "Business details only. Please leave out patient or client information.", saveLabel = "Save", saved, onSave }) {
+    return /* @__PURE__ */ React7.createElement("form", { className: "pos-setup", onSubmit: (e) => {
+      e.preventDefault();
+      onSave && onSave();
+    } }, /* @__PURE__ */ React7.createElement("p", { className: "pos-setup__note" }, note), steps.map((s, n) => /* @__PURE__ */ React7.createElement("section", { key: s.title, className: "pos-setup__card" }, /* @__PURE__ */ React7.createElement("div", { className: "pos-setup__step", "data-done": s.done ? "true" : void 0 }, `Step ${n + 1}${s.done ? " · Saved" : ""}`), /* @__PURE__ */ React7.createElement("h3", { className: "pos-setup__title" }, s.title), s.fields.map((f) => f.kind === "tick" ? /* @__PURE__ */ React7.createElement("label", { key: f.key, className: "pos-setup__tick" }, /* @__PURE__ */ React7.createElement("input", { type: "checkbox", checked: !!values[f.key], onChange: (e) => onChange && onChange(f.key, e.target.checked) }), /* @__PURE__ */ React7.createElement("span", null, f.label)) : /* @__PURE__ */ React7.createElement(Field, { key: f.key, label: f.label, placeholder: f.placeholder, value: values[f.key] || "", onChange: (e) => onChange && onChange(f.key, e.target.value) })))), /* @__PURE__ */ React7.createElement("div", { className: "pos-setup__foot" }, /* @__PURE__ */ React7.createElement(Button, { variant: "primary", type: "submit" }, saveLabel), saved && /* @__PURE__ */ React7.createElement("span", { className: "pos-setup__saved", role: "status" }, "Saved")));
+  }
+
   // components/src/index.jsx
-  window.PracticeOS = Object.assign(window.PracticeOS || {}, core_exports, shell_exports, data_exports, site_exports, demo_exports, app_exports);
+  window.PracticeOS = Object.assign(window.PracticeOS || {}, core_exports, shell_exports, data_exports, site_exports, demo_exports, app_exports, client_exports);
 })();

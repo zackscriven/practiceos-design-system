@@ -293,7 +293,7 @@ export function CommandLine({ placeholder = 'Ask PracticeOS, or type / for comma
 /* ---------- Desk: the whole app shell inside the peach frame ---------- */
 export const DeskContext = React.createContext({ open: () => {} });
 export const useDesk = () => React.useContext(DeskContext);
-export function Desk({ windows, pace, minutes, account, onCommand, footLinks = ['Docs', 'Earn 30%', 'Terms', 'Privacy'], emptyText = 'Nothing open. Pick something from the Stack, or type / below.' }) {
+export function Desk({ windows, pace, minutes, account, onCommand, footLinks = ['Docs', 'Referrals', 'Terms', 'Privacy'], emptyText = 'Nothing open. Pick something from the Stack, or type / below.' }) {
   const { areaRef, wins, focused, raise, windowProps } = useWindows(windows);
   const inputRef = React.useRef(null);
   React.useEffect(() => {

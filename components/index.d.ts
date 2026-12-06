@@ -150,3 +150,24 @@ export declare const TRIBUTE_URL: string;
 export interface PlanConfig { status?: string; currency?: string; plans: { id: string; name: string; price: number | 'custom' | null; per?: string; unit?: string; who?: string; points?: string[]; cta?: string; featured?: boolean }[]; addons?: { id: string; label: string; steps: number[] }[] }
 /** Turns config/plans.json into `Ladder` / `PlanCard` props. A null price shows as `$XX`. */
 export declare function plansFromConfig(cfg: PlanConfig): PlanCardProps[];
+
+export type ReviewState = 'sent' | 'applied' | 'refused';
+export interface ReviewCardProps { title: string; meta?: string[]; media?: React.ReactNode; approveLabel?: string; changesLabel?: string; state?: ReviewState; detail?: string; note?: string; busy?: boolean; onApprove?: () => void; onRequestChanges?: () => void }
+/** One clip: title, meta row, Approve / Request changes, then a sent, applied or refused status. */
+export declare function ReviewCard(props: ReviewCardProps): React.ReactElement;
+export interface PickItem { id: string; title: string; meta?: string; state?: string }
+export interface PickListProps { items: PickItem[]; makeLabel?: string; dropLabel?: string; empty?: string; onMake?: (id: string) => void; onDrop?: (id: string) => void }
+/** Clip ideas, each with Make or Drop. */
+export declare function PickList(props: PickListProps): React.ReactElement;
+export interface SignInPanelProps { step?: 'email' | 'code'; email?: string; error?: string; busy?: boolean; kicker?: string; invitationNote?: string; onEmail?: (email: string) => void; onCode?: (code: string) => void; onBack?: () => void }
+/** Email, then a 6-digit code, with the invitation note. */
+export declare function SignInPanel(props: SignInPanelProps): React.ReactElement;
+export interface AccountMenuProps { initial?: string; email?: string; client?: string; manageLabel?: string; signOutLabel?: string; onManage?: () => void; onSignOut?: () => void }
+export declare function AccountMenu(props: AccountMenuProps): React.ReactElement;
+export interface ClientSwitcherProps { clients: { key: string; label: string }[]; value: string; onChange?: (key: string) => void }
+/** Renders nothing for fewer than two clients. */
+export declare function ClientSwitcher(props: ClientSwitcherProps): React.ReactElement | null;
+export interface SetupField { key: string; label: string; kind?: 'text' | 'tick'; placeholder?: string }
+export interface SetupStep { title: string; done?: boolean; fields: SetupField[] }
+export interface SetupFormProps { steps: SetupStep[]; values?: Record<string, string | boolean>; onChange?: (key: string, value: string | boolean) => void; note?: string; saveLabel?: string; saved?: boolean; onSave?: () => void }
+export declare function SetupForm(props: SetupFormProps): React.ReactElement;

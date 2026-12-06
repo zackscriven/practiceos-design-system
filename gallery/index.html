@@ -24,7 +24,7 @@
 </head>
 <body>
 <header>
-  <div><h1>PracticeOS component gallery</h1><p class="lede">39 previews, built from components/. Generated: run npm run build.</p></div>
+  <div><h1>PracticeOS component gallery</h1><p class="lede">45 previews, built from components/. Generated: run npm run build.</p></div>
   <button id="theme" type="button">Show Paper</button>
 </header>
 <section><h2>Brand</h2><div class="grid"><figure style="--w:960px"><figcaption><b>Chip</b><span>Product monograms in the OS-chip grammar</span></figcaption><iframe title="Chip" loading="lazy" style="height:230px" srcdoc="<!-- @dsCard group=&quot;Brand&quot; height=230 subtitle=&quot;Product monograms in the OS-chip grammar&quot; -->
@@ -212,7 +212,37 @@ h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'1fr 1fr'
 </body>
 </html>
 "></iframe></figure></div></section>
-<section><h2>Desk</h2><div class="grid"><figure style="--w:960px"><figcaption><b>CommandLine</b><span>One bar for questions and commands</span></figcaption><iframe title="CommandLine" loading="lazy" style="height:380px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=380 subtitle=&quot;One bar for questions and commands&quot; -->
+<section><h2>Desk</h2><div class="grid"><figure style="--w:640px"><figcaption><b>AccountMenu</b><span>The initial chip and its popover</span></figcaption><iframe title="AccountMenu" loading="lazy" style="height:360px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=360 width=640 subtitle=&quot;The initial chip and its popover&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>AccountMenu — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(
+h('div',{className:'pos-pad',style:{display:'flex',justifyContent:'flex-end'}},h(P.AccountMenu,{initial:'A',email:'avery@yourpractice.com',client:'Example Practice'}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:480px"><figcaption><b>ClientSwitcher</b><span>Pick which client you are looking at</span></figcaption><iframe title="ClientSwitcher" loading="lazy" style="height:200px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=200 width=480 subtitle=&quot;Pick which client you are looking at&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ClientSwitcher — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(
+h('div',{className:'pos-pad'},h(P.ClientSwitcher,{clients:[{key:'a',label:'Example Practice A'},{key:'b',label:'Example Practice B'}],value:'a'}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>CommandLine</b><span>One bar for questions and commands</span></figcaption><iframe title="CommandLine" loading="lazy" style="height:380px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=380 subtitle=&quot;One bar for questions and commands&quot; -->
 <!doctype html>
 <html data-theme=&quot;ink&quot;>
 <head><meta charset=&quot;utf-8&quot;><title>CommandLine — preview</title>
@@ -428,6 +458,21 @@ h('div',{className:'pos-pad'},h(P.Window,{title:'Account',layer:'foundation',pat
 </script>
 </body>
 </html>
+"></iframe></figure><figure style="--w:720px"><figcaption><b>PickList</b><span>Clip ideas with Make and Drop</span></figcaption><iframe title="PickList" loading="lazy" style="height:360px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=360 width=720 subtitle=&quot;Clip ideas with Make and Drop&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>PickList — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(
+h('div',{className:'pos-pad'},h(P.PickList,{items:[{id:'a',title:'Example idea: why notes are short',meta:'about 40 sec · topic: intake'},{id:'b',title:'Example idea: the first five minutes',meta:'about 55 sec · topic: first session'},{id:'c',title:'Example idea: what we do not share',meta:'about 30 sec',state:'Dropped'}]}))
+);
+</script>
+</body>
+</html>
 "></iframe></figure><figure style="--w:760px"><figcaption><b>ProductPanels</b><span>The repeating product window: Usage, Plans, How it works</span></figcaption><iframe title="ProductPanels" loading="lazy" style="height:700px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=700 width=760 subtitle=&quot;The repeating product window: Usage, Plans, How it works&quot; -->
 <!doctype html>
 <html data-theme=&quot;ink&quot;>
@@ -472,6 +517,55 @@ var P=window.PracticeOS,h=React.createElement,D=P.demo;
 function row(items,st){return h('div',{className:'pos-row',style:st},items)}
 ReactDOM.createRoot(document.getElementById('root')).render(
 h('div',{className:'pos-pad'},h(P.Window,{title:'Resources',layer:'human',path:'/desk/resources',style:{height:250}},h(P.ResourceGrid,{items:D.resources})))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:720px"><figcaption><b>ReviewCard</b><span>A clip to approve, and its three statuses</span></figcaption><iframe title="ReviewCard" loading="lazy" style="height:900px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=900 width=720 subtitle=&quot;A clip to approve, and its three statuses&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ReviewCard — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(
+h('div',{className:'pos-pad',style:{display:'grid',gap:16}},
+  h(P.ReviewCard,{title:'Example clip: three questions to ask before a first session',meta:['short','42 sec','version 2'],media:h('div',{style:{height:120,background:'var(--well)',display:'grid',placeItems:'center'}}),note:'Example content only.'}),
+  h(P.ReviewCard,{title:'Example clip: what an intake form is for',meta:['short','38 sec'],state:'sent',detail:'You approved this clip. This usually takes a minute or two.'}),
+  h(P.ReviewCard,{title:'Example clip: a quiet week',meta:['short','31 sec'],state:'applied',detail:'You approved this clip.'}),
+  h(P.ReviewCard,{title:'Example clip: reading the room',meta:['short','27 sec'],state:'refused'}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:720px"><figcaption><b>SetupForm</b><span>Step cards, tick boxes, and the business-details line</span></figcaption><iframe title="SetupForm" loading="lazy" style="height:640px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=640 width=720 subtitle=&quot;Step cards, tick boxes, and the business-details line&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>SetupForm — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(
+h('div',{className:'pos-pad'},h(P.SetupForm,{steps:[{title:'Business profile',done:true,fields:[{key:'name',label:'Business name',placeholder:'Your practice or company'},{key:'site',label:'Website',placeholder:'yourpractice.com'}]},{title:'Who approves clips',fields:[{key:'a',label:'Approver one reviews every clip',kind:'tick'},{key:'b',label:'Auto-approve if nobody replies',kind:'tick'}]}],values:{name:'Example Practice',a:true}}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>SignInPanel</b><span>Email, then a six-digit code</span></figcaption><iframe title="SignInPanel" loading="lazy" style="height:520px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=520 width=960 subtitle=&quot;Email, then a six-digit code&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>SignInPanel — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById(&quot;root&quot;)).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:24}},h(P.SignInPanel,{}),h(P.SignInPanel,{step:'code',email:'name@yourpractice.com',error:'That code did not work. Check it, or ask for a new one.'}))
 );
 </script>
 </body>
