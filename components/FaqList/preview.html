@@ -1,0 +1,16 @@
+<!-- @dsCard group="Site" height=640 width=900 subtitle="Search, topic chips, one answer open at a time" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>FaqList — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.FaqList,{items:D.faq}))
+);
+</script>
+</body>
+</html>

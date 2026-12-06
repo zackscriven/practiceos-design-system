@@ -1,0 +1,16 @@
+<!-- @dsCard group="Windows" height=700 width=760 subtitle="The repeating product window: Usage, Plans, How it works" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ProductPanels — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Content Engine',layer:'system',path:'/desk/content-engine',tabs:P.PRODUCT_TABS,style:{height:640}},function(t){return h(P.ProductPanels,{tab:t,stats:D.ceStats,usage:D.usage,plan:D.plan,pricing:{locked:true,slider:{label:'Content Engine minutes'}},how:D.ceHow})}))
+);
+</script>
+</body>
+</html>

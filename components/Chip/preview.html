@@ -1,0 +1,20 @@
+<!-- @dsCard group="Brand" height=230 subtitle="Product monograms in the OS-chip grammar" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Chip — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad pos-col'},
+  h(P.Kicker,null,'Product chips'),
+  row(['PC','BL','AC','CE','GS','LN','AD','API','WC','01'].map(function(c){return h(P.Chip,{key:c,label:c})})),
+  h(P.Kicker,null,'Idle · open · focused · small · large'),
+  row([h(P.Chip,{key:1,label:'CE'}),h(P.Chip,{key:2,label:'CE',state:'open'}),h(P.Chip,{key:3,label:'CE',state:'focused'}),h(P.Chip,{key:4,label:'CE',size:'sm'}),h(P.Chip,{key:5,label:'CE',size:'lg',state:'open'})]))
+);
+</script>
+</body>
+</html>

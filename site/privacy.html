@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracticeOS · Privacy Policy</title>
+<link rel="icon" href="../assets/logos/practiceos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/bundle.css">
+</head>
+<body>
+<div id="nav"></div>
+<main class="pos-site"><article class="pos-prose">
+<div class="pos-box"><span class="pos-kicker">Template</span><p>This page is a scaffold, not legal advice. Replace the bracketed text with your own terms and have an attorney review it before you publish.</p></div>
+<h1>Privacy Policy</h1>
+<p>Last updated: [date]. [Company legal name] ("we") explains here what we collect and why.</p>
+<h2>What we collect</h2>
+<p>[Account details, usage by minute, and anything you upload. We log work against a case label or client ID, never a name with clinical detail.]</p>
+<h2>How we use it</h2>
+<p>[Running the service, billing, support, and measuring which pages help.]</p>
+<h2>Who we share it with</h2>
+<p>[Processors and why. We do not sell personal information.]</p>
+<h2>Cookies</h2>
+<p>[Essential cookies run the site. Anything else waits for your choice in the cookie bar.]</p>
+<h2>Your choices</h2>
+<p>[Access, correction, deletion, and how to contact us.]</p>
+</article></main>
+<div id="footer"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../components/bundle.js"></script>
+<script>
+  var P = window.PracticeOS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('nav')).render(h(P.SiteNav, { links: [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: 'index.html#how' }, { label: 'FAQ', href: 'index.html#faq' }, { label: 'Docs', href: '#' }], home: 'index.html' }));
+  ReactDOM.createRoot(document.getElementById('footer')).render(h(P.SiteFooter, { columns: {
+    Product: [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: 'index.html#how' }],
+    Resources: [{ label: 'The desk', href: '../app/index.html' }],
+    Legal: [{ label: 'Terms of Service', href: 'terms.html' }, { label: 'Privacy Policy', href: 'privacy.html' }]
+  } }));
+</script>
+</body>
+</html>

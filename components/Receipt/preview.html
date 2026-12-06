@@ -1,0 +1,16 @@
+<!-- @dsCard group="Windows" height=480 width=960 subtitle="Billing reads like a receipt" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Receipt — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Billing',layer:'foundation',path:'/desk/billing',tabs:['Plan & add-ons','Payment method','Invoices'],style:{height:430}},D.renderBilling))
+);
+</script>
+</body>
+</html>

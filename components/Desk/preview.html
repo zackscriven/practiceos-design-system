@@ -1,0 +1,16 @@
+<!-- @dsCard group="Desk" height=860 width=1280 subtitle="The whole app: frame, layer bar, Stack, windows, command line. Drag a title bar; grab the frame corner to resize; press / to type." -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Desk — preview</title>
+<style>html,body,#root{height:100%;overflow:hidden}</style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.Desk,{windows:D.deskWindows(),pace:D.pace,minutes:D.minutes,account:D.account})
+);
+</script>
+</body>
+</html>

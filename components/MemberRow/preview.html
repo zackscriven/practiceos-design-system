@@ -1,0 +1,16 @@
+<!-- @dsCard group="Windows" height=350 width=900 subtitle="People on the account" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>MemberRow — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Account',layer:'foundation',path:'/desk/account',tabs:['People','Details'],style:{height:290}},D.renderAccount))
+);
+</script>
+</body>
+</html>

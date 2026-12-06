@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracticeOS · Your practice's growth, on one desk</title>
+<meta name="description" content="Content, launches, ads and a weekly call. Each one opens in its own window, and you pay only for minutes of finished work.">
+<link rel="icon" href="../assets/logos/practiceos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/bundle.css">
+</head>
+<body>
+<div id="root"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../components/bundle.js"></script>
+<script src="../config/plans.js"></script>
+<script>
+  /* Home page. Sample copy lives in PracticeOS.demo; swap in your own. */
+  var P = window.PracticeOS, h = React.createElement, D = P.demo;
+  var plans = P.plansFromConfig(window.PRACTICEOS_PLANS);
+  var nav = [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: '#how' }, { label: 'FAQ', href: '#faq' }, { label: 'Docs', href: '#' }];
+
+  function Page() {
+    var cookie = React.useState(true);
+    var wrap = function (el) { return h('div', { className: 'pos-site' }, h('div', { className: 'pos-wrap' }, el)); };
+    return h(React.Fragment, null,
+      h(P.SiteNav, { links: nav, home: 'index.html' }),
+      h(P.SiteHero, { title: D.hero.title, lede: D.hero.lede, fine: D.hero.fine, aside: D.hero.aside, windows: D.heroWindows() }),
+      wrap(h(P.ProofStrip, { items: D.proof })),
+      h(P.Section, { id: 'plans', kicker: 'Plans', title: 'Start free. Move up when the work does.', lede: 'Every plan opens every window. What changes is the grant and the pace.' }, h(P.Ladder, { plans: plans })),
+      h(P.Section, { id: 'how', kicker: 'How it works', title: 'Three steps, one desk.' }, h(P.Steps, { steps: D.howSteps })),
+      h(P.Section, { kicker: 'Ways to plug in', title: 'The desk, the API, or Claude.' }, h(P.ResourceGrid, { items: D.ways, size: 'lg' })),
+      h(P.Section, { id: 'faq', kicker: 'FAQ', title: 'Plain answers.' }, h(P.FaqList, { items: D.faq })),
+      wrap(h(P.ClosingBand)),
+      h(P.SiteFooter, { columns: {
+        Product: [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: '#how' }, { label: 'FAQ', href: '#faq' }],
+        Resources: [{ label: 'The desk', href: '../app/index.html' }, { label: 'Docs', href: '#' }, { label: 'Earn 30%', href: '#' }],
+        Legal: [{ label: 'Terms of Service', href: 'terms.html' }, { label: 'Privacy Policy', href: 'privacy.html' }]
+      } }),
+      cookie[0] && h(P.CookieBar, { onCustomise: function () {}, onReject: function () { cookie[1](false); }, onAccept: function () { cookie[1](false); } })
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(h(Page));
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracticeOS · Desk</title>
+<link rel="icon" href="../assets/logos/practiceos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/bundle.css">
+<style>html, body, #root { height: 100%; overflow: hidden; }</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../components/bundle.js"></script>
+<script>
+  /* The PracticeOS console, assembled from the design system with sample data.
+     ?theme=paper  light mode      ?open=core,billing  open only those windows */
+  var P = window.PracticeOS, h = React.createElement, D = P.demo;
+  var q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'paper') document.documentElement.setAttribute('data-theme', 'paper');
+
+  var windows = P.consoleWindows();
+  var want = (q.get('open') || '').split(',').filter(Boolean);
+  if (want.length) windows = windows.map(function (w) {
+    var i = want.indexOf(w.id);
+    return Object.assign({}, w, { open: i >= 0, z: i >= 0 ? i + 1 : 1 });
+  });
+
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(P.Desk, {
+      windows: windows,
+      pace: D.pace,
+      minutes: D.minutes,
+      account: D.account,
+      footLinks: [
+        { label: 'Docs' },
+        { label: 'Earn 30%' },
+        { label: 'Terms', href: '../site/terms.html' },
+        { label: 'Privacy', href: '../site/privacy.html' },
+        { label: 'In memory', open: 'in-memory' }
+      ]
+    })
+  );
+</script>
+</body>
+</html>

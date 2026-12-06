@@ -1,0 +1,23 @@
+{
+  "name": "practiceos-design-system",
+  "version": "1.0.0",
+  "description": "The PracticeOS design system: tokens, React components, console and site templates. Ink and Paper themes, Nunito and Spline Sans Mono.",
+  "private": false,
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zackscriven/practiceos-design-system.git"
+  },
+  "scripts": {
+    "tokens": "node scripts/tokens.mjs",
+    "build": "node scripts/tokens.mjs && node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

@@ -1,0 +1,115 @@
+/* PracticeOS — generated from tokens/tokens.json. Do not edit by hand: run `npm run tokens`. */
+:root, [data-theme="ink"] {
+  --desk: #1C1523;
+  --window: #241B2E;
+  --well: #1C1523;
+  --tint: #241B2E;
+  --text: #F2EDF7;
+  --text-muted: rgba(242,237,247,.64);
+  --signal: #A78BC8;
+  --signal-strong: #C7B5E3;
+  --on-signal: #1C1523;
+  --accent: #EFCB9D;
+  --on-accent: #1C1523;
+  --frame-focus: #EFCB9D;
+  --hairline: rgba(167,139,200,.22);
+  --control-line: rgba(167,139,200,.62);
+  --focus-ring: #C7B5E3;
+  --chip: #554861;
+  --on-chip: #FFFFFF;
+  --layer-human: #EFCB9D;
+  --layer-system: #A78BC8;
+  --layer-foundation: #8B7E96;
+  --logo-tagline: #A78BC8;
+  --chart-charged: #A78BC8;
+  --chart-free: #EFCB9D;
+  --status-live: var(--signal);
+  --status-attention: #EFCB9D;
+  --status-alert: #EFA2A4;
+  --scrim: rgba(28,21,35,.72);
+  --shadow-window: 0 24px 48px -20px rgba(8,5,12,.70), 0 2px 6px rgba(8,5,12,.40);
+  --shadow-lift: 0 32px 64px -20px rgba(8,5,12,.85), 0 4px 10px rgba(8,5,12,.45);
+  --shadow-menu: 0 16px 32px -12px rgba(8,5,12,.70);
+}
+[data-theme="paper"] {
+  --desk: #FFFFFF;
+  --window: #FFFFFF;
+  --well: #FFFFFF;
+  --tint: #F7E8E5;
+  --text: #241B29;
+  --text-muted: #7C666B;
+  --signal: #554861;
+  --signal-strong: #3A3044;
+  --on-signal: #FFFFFF;
+  --accent: #EFCB9D;
+  --on-accent: #1C1523;
+  --frame-focus: #554861;
+  --hairline: rgba(85,72,97,.16);
+  --control-line: #8B7E96;
+  --focus-ring: #3A3044;
+  --chip: #554861;
+  --on-chip: #FFFFFF;
+  --layer-human: #EFCB9D;
+  --layer-system: #A78BC8;
+  --layer-foundation: #554861;
+  --logo-tagline: #7C666B;
+  --chart-charged: #554861;
+  --chart-free: #8B7E96;
+  --status-live: var(--signal);
+  --status-attention: #B89968;
+  --status-alert: #A23B50;
+  --scrim: rgba(36,27,41,.40);
+  --shadow-window: 0 8px 24px rgba(58,48,68,.10), 0 2px 6px rgba(58,48,68,.06);
+  --shadow-lift: 0 16px 40px rgba(58,48,68,.16), 0 4px 10px rgba(58,48,68,.08);
+  --shadow-menu: 0 2px 8px rgba(58,48,68,.08), 0 1px 2px rgba(58,48,68,.05);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-frame: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --size-layerbar: 56px;
+  --size-stack: 88px;
+  --size-titlebar: 44px;
+  --size-commandline: 48px;
+  --size-chip: 40px;
+  --size-hit: 32px;
+  --size-window-min-w: 360px;
+  --size-window-min-h: 280px;
+  --z-window: 10;
+  --z-chrome: 1000;
+  --z-popover: 1100;
+  --z-sheet: 1200;
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+.display-xl { font-family: var(--font-sans); font-size: 61px; line-height: 64px; font-weight: 800; letter-spacing: -0.02em; }
+.display-lg { font-family: var(--font-sans); font-size: 49px; line-height: 54px; font-weight: 800; letter-spacing: -0.015em; }
+.display-md { font-family: var(--font-sans); font-size: 39px; line-height: 44px; font-weight: 800; letter-spacing: -0.01em; }
+.heading { font-family: var(--font-sans); font-size: 25px; line-height: 32px; font-weight: 800; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 700; }
+.metric { font-family: var(--font-sans); font-size: 39px; line-height: 40px; font-weight: 800; }
+.body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 28px; font-weight: 600; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 600; }
+.reading { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 500; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 600; }
+.button { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 700; }
+.kicker { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; }
+.label { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 500; }
+.data { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
+.code { font-family: var(--font-mono); font-size: 13px; line-height: 22px; font-weight: 400; }
+.aside { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 600; font-style: italic; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-Variable.woff2") format("woff2"); font-weight: 200 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/Nunito-Italic-Variable.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url("../fonts/SplineSansMono-Variable.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }

@@ -1,0 +1,55 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PracticeOS</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--desk); color: var(--text); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .frame { fill: none; stroke: var(--accent); stroke-width: 1.5; rx: var(--radius-xl); }
+  .win { rx: var(--radius-lg); stroke: var(--desk); stroke-width: 6; paint-order: stroke; }
+  .foundation { fill: var(--chip); }
+  .system { fill: var(--layer-system); }
+  .human { fill: var(--accent); }
+  .bar { fill: var(--desk); }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 72px; line-height: .95; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+  .tag { margin: var(--space-3) 0 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      chip (plum, foundation) 224×168 · layer-system (iris, system) 232×160 · accent (peach, human) 176×96 — the three layers of the mark, about a third of 960×288
+  arrangement three staggered windows overlapping on a desk, back to front foundation → system → human, each ringed in desk so it reads as lifted; one accent hairline frame around them at radius-xl (the desk frame, the mark's gene)
+  pattern     pills, from "bullets and pips are short pills (12×4): the mark's bars in miniature": a three-bar layer glyph cut in desk into each window's top-left, 9 pills
+  scales      frame inset space-4 (16) at radius-xl (24); windows radius-lg (16); pills 32×6 rx 3 at a 10px pitch, inset space-4 from each window corner
+-->
+<rect class="frame" x="16" y="16" width="448" height="256" rx="24"/>
+<rect class="win foundation" x="56" y="44" width="224" height="168" rx="16"/>
+<rect class="bar" x="72" y="60" width="32" height="6" rx="3"/>
+<rect class="bar" x="72" y="70" width="32" height="6" rx="3"/>
+<rect class="bar" x="72" y="80" width="32" height="6" rx="3"/>
+<rect class="win system" x="200" y="84" width="232" height="160" rx="16"/>
+<rect class="bar" x="216" y="100" width="32" height="6" rx="3"/>
+<rect class="bar" x="216" y="110" width="32" height="6" rx="3"/>
+<rect class="bar" x="216" y="120" width="32" height="6" rx="3"/>
+<rect class="win human" x="112" y="152" width="176" height="96" rx="16"/>
+<rect class="bar" x="128" y="168" width="32" height="6" rx="3"/>
+<rect class="bar" x="128" y="178" width="32" height="6" rx="3"/>
+<rect class="bar" x="128" y="188" width="32" height="6" rx="3"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">PracticeOS</h1>
+<p class="tag">One desk, three layers, every window metered in minutes.</p>
+</div>
+</div>
+</body>
+</html>

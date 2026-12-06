@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 200" width="780" height="200" role="img" aria-labelledby="t">
+  <title id="t">PracticeOS, the operating layer</title>
+  <g transform="translate(36 38)">
+    <rect width="124" height="124" rx="24" fill="#1C1523"/>
+    <rect x="12" y="12" width="100" height="100" rx="18" fill="none" stroke="#EFCB9D" stroke-width="2.5"/>
+    <rect x="34" y="74" width="56" height="12" rx="6" fill="#554861"/>
+    <rect x="34" y="56" width="56" height="12" rx="6" fill="#A78BC8"/>
+    <rect x="34" y="38" width="56" height="12" rx="6" fill="#EFCB9D"/>
+  </g>
+  <text x="196" y="94" font-family="Nunito, sans-serif" font-size="48" font-weight="800" fill="#241B29">Practice</text>
+  <g transform="translate(400 54)">
+    <rect width="86" height="52" rx="12" fill="#554861"/>
+    <rect x="4" y="4" width="78" height="44" rx="9" fill="none" stroke="#EFCB9D" stroke-width="1.5"/>
+    <text x="43" y="36" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="28" font-weight="700" letter-spacing="2" fill="#FFFFFF">OS</text>
+  </g>
+  <text x="199" y="131" font-family="'Spline Sans Mono', monospace" font-size="13" font-weight="600" letter-spacing="4" fill="#7C666B">THE OPERATING LAYER</text>
+</svg>

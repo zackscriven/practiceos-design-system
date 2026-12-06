@@ -1,0 +1,16 @@
+<!-- @dsCard group="Inputs" height=150 subtitle="One-tap answers" -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChoiceGroup — preview</title>
+<style></style></head>
+<body>
+<div id="root"></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.ChoiceGroup,{legend:'How did you hear about us?',name:'heard',options:['A friend or client','LinkedIn','YouTube','A webinar','Search','Something else'],value:'LinkedIn',onChange:function(){}}))
+);
+</script>
+</body>
+</html>

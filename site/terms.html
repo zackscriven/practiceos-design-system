@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracticeOS · Terms of Service</title>
+<link rel="icon" href="../assets/logos/practiceos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<link rel="stylesheet" href="../components/bundle.css">
+</head>
+<body>
+<div id="nav"></div>
+<main class="pos-site"><article class="pos-prose">
+<div class="pos-box"><span class="pos-kicker">Template</span><p>This page is a scaffold, not legal advice. Replace the bracketed text with your own terms and have an attorney review it before you publish.</p></div>
+<h1>Terms of Service</h1>
+<p>Last updated: [date]. These terms are between you and [Company legal name] ("we").</p>
+<h2 id="license">License agreement</h2>
+<p>[What you may do with the software and the output, what you may not, and who owns what.]</p>
+<h2 id="refunds">Return and refund policy</h2>
+<p>[When a refund is available, how to ask for one, and how minutes bought or granted are treated.]</p>
+<h2 id="fair-use">Fair use policy</h2>
+<p>Fair use is the legal name for pace. Pace looks at a rolling short window and a rolling weekly window so the system stays quick for everyone. When you reach it, work waits for a cooldown. [Define the windows, what counts toward them, and that waiting is never charged.]</p>
+<h2 id="accounts">Accounts and payment</h2>
+<p>[One account per domain, many people per account. Billing dates, how the monthly grant resets, how minutes you buy or earn for free are kept, taxes, and cancellation.]</p>
+<h2 id="liability">Liability</h2>
+<p>[Warranty disclaimer and limits on liability.]</p>
+<h2 id="law">Governing law</h2>
+<p>[Jurisdiction and venue.]</p>
+<h2 id="termination">Termination</h2>
+<p>[How either side ends the agreement and what happens to your data afterwards.]</p>
+</article></main>
+<div id="footer"></div>
+<script src="../vendor/react.production.min.js"></script>
+<script src="../vendor/react-dom.production.min.js"></script>
+<script src="../components/bundle.js"></script>
+<script>
+  var P = window.PracticeOS, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('nav')).render(h(P.SiteNav, { links: [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: 'index.html#how' }, { label: 'FAQ', href: 'index.html#faq' }, { label: 'Docs', href: '#' }], home: 'index.html' }));
+  ReactDOM.createRoot(document.getElementById('footer')).render(h(P.SiteFooter, { columns: {
+    Product: [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: 'index.html#how' }],
+    Resources: [{ label: 'The desk', href: '../app/index.html' }],
+    Legal: [{ label: 'Terms of Service', href: 'terms.html' }, { label: 'Privacy Policy', href: 'privacy.html' }]
+  } }));
+</script>
+</body>
+</html>

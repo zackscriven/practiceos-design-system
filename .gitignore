@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# Your own plan ladder. Copy config/plans.example.json to config/plans.json and edit it.
+config/plans.json

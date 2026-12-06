@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracticeOS · Component gallery</title>
+<link rel="icon" href="../assets/logos/practiceos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens/tokens.css">
+<style>
+  body { margin: 0; background: var(--desk); color: var(--text); font-family: var(--font-sans); }
+  header, section { max-width: 1320px; margin: 0 auto; padding: var(--space-6); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 28px; line-height: 36px; font-weight: 800; }
+  p.lede { margin: 4px 0 0; color: var(--text-muted); font-weight: 600; }
+  h2 { margin: 0 0 var(--space-4); font: 600 13px/20px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+  .grid { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+  figure { margin: 0; width: min(var(--w), 100%); }
+  figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--space-2); }
+  figcaption b { font-weight: 800; } figcaption span { color: var(--text-muted); font-size: 14px; line-height: 20px; font-weight: 600; }
+  iframe { width: 100%; border: 0; border-radius: var(--radius-lg); box-shadow: inset 0 0 0 1px var(--hairline); background: var(--desk); }
+  button { font: 700 14px var(--font-sans); color: var(--text); background: transparent; border: 0; border-radius: var(--radius-md); padding: 10px 16px; box-shadow: inset 0 0 0 1px var(--control-line); cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>PracticeOS component gallery</h1><p class="lede">39 previews, built from components/. Generated: run npm run build.</p></div>
+  <button id="theme" type="button">Show Paper</button>
+</header>
+<section><h2>Brand</h2><div class="grid"><figure style="--w:960px"><figcaption><b>Chip</b><span>Product monograms in the OS-chip grammar</span></figcaption><iframe title="Chip" loading="lazy" style="height:230px" srcdoc="<!-- @dsCard group=&quot;Brand&quot; height=230 subtitle=&quot;Product monograms in the OS-chip grammar&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Chip — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad pos-col'},
+  h(P.Kicker,null,'Product chips'),
+  row(['PC','BL','AC','CE','GS','LN','AD','API','WC','01'].map(function(c){return h(P.Chip,{key:c,label:c})})),
+  h(P.Kicker,null,'Idle · open · focused · small · large'),
+  row([h(P.Chip,{key:1,label:'CE'}),h(P.Chip,{key:2,label:'CE',state:'open'}),h(P.Chip,{key:3,label:'CE',state:'focused'}),h(P.Chip,{key:4,label:'CE',size:'sm'}),h(P.Chip,{key:5,label:'CE',size:'lg',state:'open'})]))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Cover</b><span></span></figcaption><iframe title="Cover" loading="lazy" style="height:288px" srcdoc="<!-- @dsCard height=288 -->
+<!doctype html>
+<html data-theme=&quot;ink&quot; lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;utf-8&quot;>
+<title>PracticeOS</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--desk); color: var(--text); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; }
+  .art svg { display: block; width: 480px; height: 288px; }
+  .frame { fill: none; stroke: var(--accent); stroke-width: 1.5; rx: var(--radius-xl); }
+  .win { rx: var(--radius-lg); stroke: var(--desk); stroke-width: 6; paint-order: stroke; }
+  .foundation { fill: var(--chip); }
+  .system { fill: var(--layer-system); }
+  .human { fill: var(--accent); }
+  .bar { fill: var(--desk); }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 72px; line-height: .95; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+  .tag { margin: var(--space-3) 0 0 2px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-muted); }
+</style>
+<link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div class=&quot;cover&quot;>
+<div class=&quot;art&quot; aria-hidden=&quot;true&quot;>
+<svg viewBox=&quot;0 0 480 288&quot; width=&quot;480&quot; height=&quot;288&quot;>
+<!--
+  blocks      chip (plum, foundation) 224×168 · layer-system (iris, system) 232×160 · accent (peach, human) 176×96 — the three layers of the mark, about a third of 960×288
+  arrangement three staggered windows overlapping on a desk, back to front foundation → system → human, each ringed in desk so it reads as lifted; one accent hairline frame around them at radius-xl (the desk frame, the mark's gene)
+  pattern     pills, from &quot;bullets and pips are short pills (12×4): the mark's bars in miniature&quot;: a three-bar layer glyph cut in desk into each window's top-left, 9 pills
+  scales      frame inset space-4 (16) at radius-xl (24); windows radius-lg (16); pills 32×6 rx 3 at a 10px pitch, inset space-4 from each window corner
+-->
+<rect class=&quot;frame&quot; x=&quot;16&quot; y=&quot;16&quot; width=&quot;448&quot; height=&quot;256&quot; rx=&quot;24&quot;/>
+<rect class=&quot;win foundation&quot; x=&quot;56&quot; y=&quot;44&quot; width=&quot;224&quot; height=&quot;168&quot; rx=&quot;16&quot;/>
+<rect class=&quot;bar&quot; x=&quot;72&quot; y=&quot;60&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;bar&quot; x=&quot;72&quot; y=&quot;70&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;bar&quot; x=&quot;72&quot; y=&quot;80&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;win system&quot; x=&quot;200&quot; y=&quot;84&quot; width=&quot;232&quot; height=&quot;160&quot; rx=&quot;16&quot;/>
+<rect class=&quot;bar&quot; x=&quot;216&quot; y=&quot;100&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;bar&quot; x=&quot;216&quot; y=&quot;110&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;bar&quot; x=&quot;216&quot; y=&quot;120&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;win human&quot; x=&quot;112&quot; y=&quot;152&quot; width=&quot;176&quot; height=&quot;96&quot; rx=&quot;16&quot;/>
+<rect class=&quot;bar&quot; x=&quot;128&quot; y=&quot;168&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;bar&quot; x=&quot;128&quot; y=&quot;178&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+<rect class=&quot;bar&quot; x=&quot;128&quot; y=&quot;188&quot; width=&quot;32&quot; height=&quot;6&quot; rx=&quot;3&quot;/>
+</svg>
+</div>
+<div class=&quot;words&quot;>
+<h1 class=&quot;name&quot;>PracticeOS</h1>
+<p class=&quot;tag&quot;>One desk, three layers, every window metered in minutes.</p>
+</div>
+</div>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>LayerGlyph</b><span>Which layer a window belongs to</span></figcaption><iframe title="LayerGlyph" loading="lazy" style="height:170px" srcdoc="<!-- @dsCard group=&quot;Brand&quot; height=170 subtitle=&quot;Which layer a window belongs to&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>LayerGlyph — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:24}},
+  [['human','Human','Weekly Call, Start here, support'],['system','System','Content Engine, Growth System, Launch, Paid Ads, API and MCP'],['foundation','Foundation','Practice Core, Billing, Account']].map(function(l){
+    return h('div',{key:l[0],className:'pos-col',style:{gap:10}},h(P.LayerGlyph,{layer:l[0],size:32}),h(P.Kicker,{tone:'text'},l[1]),h('span',{className:'pos-field__hint'},l[2]));
+  }))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Logo</b><span>The lockup, the compact bar lockup and the mark</span></figcaption><iframe title="Logo" loading="lazy" style="height:240px" srcdoc="<!-- @dsCard group=&quot;Brand&quot; height=240 subtitle=&quot;The lockup, the compact bar lockup and the mark&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Logo — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad pos-col',style:{gap:32}},
+  h(P.Logo,{size:'lg'}),
+  row([h(P.Logo,{key:1,size:'md'}),h(P.Logo,{key:2,size:'sm'}),h(P.Logo,{key:3,size:'md',kind:'mark'}),h(P.Mark,{key:4,size:28})],{gap:40}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<section><h2>Actions</h2><div class="grid"><figure style="--w:960px"><figcaption><b>Button</b><span>Primary, secondary, quiet, human, danger</span></figcaption><iframe title="Button" loading="lazy" style="height:190px" srcdoc="<!-- @dsCard group=&quot;Actions&quot; height=190 subtitle=&quot;Primary, secondary, quiet, human, danger&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Button — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad pos-col'},
+  row([h(P.Button,{key:1},'Add minutes'),h(P.Button,{key:2,variant:'secondary'},'See plans'),h(P.Button,{key:3,variant:'quiet'},'Read the docs'),h(P.Button,{key:4,variant:'human'},'Talk to a person'),h(P.Button,{key:5,variant:'danger'},'Revoke')]),
+  row([h(P.Button,{key:1,size:'lg'},'Start free'),h(P.Button,{key:2,size:'sm',variant:'secondary'},'Choose plan'),h(P.Button,{key:3,disabled:true},'Choose a plan first'),h(P.IconButton,{key:4,icon:'copy',label:'Copy'}),h(P.IconButton,{key:5,icon:'menu',label:'Menu'}),h(P.IconButton,{key:6,icon:'close',label:'Close'})]))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Kicker</b><span>Mono labels and status words</span></figcaption><iframe title="Kicker" loading="lazy" style="height:110px" srcdoc="<!-- @dsCard group=&quot;Actions&quot; height=110 subtitle=&quot;Mono labels and status words&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Kicker — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad pos-col'},
+  row([h(P.Kicker,{key:1},'Usage · this period'),h(P.Kicker,{key:2,tone:'signal',pip:true},'PracticeOS · the operating layer'),h(P.Kicker,{key:3,tone:'text',pip:'accent'},'Most chosen')],{gap:28}),
+  row([h(P.Status,{key:1,tone:'live'},'Running'),h(P.Status,{key:2,tone:'attention'},'Near limit'),h(P.Status,{key:3,tone:'alert'},'Payment failed'),h(P.Status,{key:4,tone:'idle'},'Paused')],{gap:28}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<section><h2>Inputs</h2><div class="grid"><figure style="--w:960px"><figcaption><b>ChoiceGroup</b><span>One-tap answers</span></figcaption><iframe title="ChoiceGroup" loading="lazy" style="height:150px" srcdoc="<!-- @dsCard group=&quot;Inputs&quot; height=150 subtitle=&quot;One-tap answers&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ChoiceGroup — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.ChoiceGroup,{legend:'How did you hear about us?',name:'heard',options:['A friend or client','LinkedIn','YouTube','A webinar','Search','Something else'],value:'LinkedIn',onChange:function(){}}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Field</b><span>Label, input, hint or error</span></figcaption><iframe title="Field" loading="lazy" style="height:170px" srcdoc="<!-- @dsCard group=&quot;Inputs&quot; height=170 subtitle=&quot;Label, input, hint or error&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Field — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:24}},
+  h(P.Field,{label:'Case label',placeholder:'CASE-0142',hint:'Use a case label or client ID. Never a name with clinical detail.'}),
+  h(P.Field,{label:'Work email',defaultValue:'avery@yourpractice',error:'Add the full domain, like name@yourpractice.com.'}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<section><h2>Desk</h2><div class="grid"><figure style="--w:960px"><figcaption><b>CommandLine</b><span>One bar for questions and commands</span></figcaption><iframe title="CommandLine" loading="lazy" style="height:380px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=380 subtitle=&quot;One bar for questions and commands&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>CommandLine — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{height:332,boxSizing:'border-box',display:'flex',alignItems:'flex-end',justifyContent:'center'}},h(P.CommandLine,{defaultValue:'/'}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:1280px"><figcaption><b>Desk</b><span>The whole app: frame, layer bar, Stack, windows, command line. Drag a title bar; grab the frame corner to resize; press / to type.</span></figcaption><iframe title="Desk" loading="lazy" style="height:860px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=860 width=1280 subtitle=&quot;The whole app: frame, layer bar, Stack, windows, command line. Drag a title bar; grab the frame corner to resize; press / to type.&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Desk — preview</title>
+<style>html,body,#root{height:100%;overflow:hidden}</style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.Desk,{windows:D.deskWindows(),pace:D.pace,minutes:D.minutes,account:D.account})
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>LayerBar</b><span>Logo, Pace, Minutes, account</span></figcaption><iframe title="LayerBar" loading="lazy" style="height:110px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=110 subtitle=&quot;Logo, Pace, Minutes, account&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>LayerBar — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h('div',{style:{borderRadius:24,boxShadow:'inset 0 0 0 1px var(--accent)'}},h(P.LayerBar,null,h(P.PaceMeter,D.pace),h(P.MinutesChip,D.minutes),h(P.AccountMenu,D.account))))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:660px"><figcaption><b>LiveDesk</b><span>The hero stage: the mark at scale, three real windows</span></figcaption><iframe title="LiveDesk" loading="lazy" style="height:600px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=600 width=660 subtitle=&quot;The hero stage: the mark at scale, three real windows&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>LiveDesk — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.LiveDesk,{windows:D.heroWindows(),height:540}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>MinutesChip</b><span>Balance, what expires and what doesn't, and the way to buy more</span></figcaption><iframe title="MinutesChip" loading="lazy" style="height:400px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=400 subtitle=&quot;Balance, what expires and what doesn&amp;#x27;t, and the way to buy more&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>MinutesChip — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'360px 1fr',gap:24,alignItems:'start'}},
+  h(P.MinutesChip,{parts:D.minutesParts,defaultOpen:true,align:'left'}),
+  h('div',{className:'pos-col'},h(P.Kicker,null,'Running low'),h(P.MinutesChip,{parts:[{label:'Plan grant',sub:'RESETS ON YOUR BILLING DATE',value:20,color:'chart-charged'},{label:'Yours to keep',sub:'NEVER EXPIRE',value:18,color:'chart-free'}]})))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>PaceMeter</b><span>Fair use as a cooldown: rolling 5-hour and 7-day windows</span></figcaption><iframe title="PaceMeter" loading="lazy" style="height:340px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=340 subtitle=&quot;Fair use as a cooldown: rolling 5-hour and 7-day windows&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>PaceMeter — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'380px 1fr',gap:24,alignItems:'start'}},
+  h(P.PaceMeter,{meters:D.paceMeters,resetsIn:'4 h 32 m',defaultOpen:true,align:'left'}),
+  h('div',{className:'pos-col'},h(P.Kicker,null,'Near limit'),h(P.PaceMeter,{meters:[{label:'Clips · 5-hour window',used:17,limit:20},{label:'Edit minutes · 7-day window',used:300,limit:600}],resetsIn:'1 h 05 m'}),h(P.Kicker,null,'Cooling down'),h(P.PaceMeter,{meters:[{label:'Clips · 5-hour window',used:20,limit:20},{label:'Edit minutes · 7-day window',used:420,limit:600}],cooldown:'1H 12M',resetsIn:'1 h 12 m'})))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Stack</b><span>Product chips by layer: foundation, system, human</span></figcaption><iframe title="Stack" loading="lazy" style="height:870px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=870 subtitle=&quot;Product chips by layer: foundation, system, human&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Stack — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h('div',{style:{display:'inline-block',borderRadius:24,boxShadow:'inset 0 0 0 1px var(--accent)',padding:'8px 4px'}},
+  h(P.Stack,{items:D.deskWindows().map(function(w){return {id:w.id,label:w.stackLabel||w.title,chip:w.chip,layer:w.layer}}),openIds:['billing','content-engine','weekly-call'],focusedId:'content-engine'})))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Tabs</b><span>Usage · Plans · How it works</span></figcaption><iframe title="Tabs" loading="lazy" style="height:110px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=110 subtitle=&quot;Usage · Plans · How it works&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Tabs — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+(function(){function T(){var s=React.useState('Usage');return h('div',{className:'pos-pad'},h('div',{style:{background:'var(--window)',border:'1px solid var(--hairline)',borderRadius:16,overflow:'hidden'}},h(P.Tabs,{tabs:P.PRODUCT_TABS,value:s[0],onChange:s[1]})))}return h(T)})()
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Window</b><span>Focused (peach inner frame) beside unfocused</span></figcaption><iframe title="Window" loading="lazy" style="height:460px" srcdoc="<!-- @dsCard group=&quot;Desk&quot; height=460 subtitle=&quot;Focused (peach inner frame) beside unfocused&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Window — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'1.5fr 1fr',gap:24}},
+  h(P.Window,{title:'Content Engine',layer:'system',path:'/desk/content-engine',tabs:P.PRODUCT_TABS,style:{height:400},focused:true},function(t){return h(P.ProductPanels,{tab:t,stats:D.ceStats,usage:D.usage,plan:D.plan,pricing:{locked:true,slider:{label:'Content Engine minutes'}},how:D.ceHow})}),
+  h(P.Window,{title:'Weekly Call',layer:'human',path:'/desk/weekly-call',tabs:['Next call','Replays'],focused:false,style:{height:400}},D.renderWeeklyCall))
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<section><h2>Windows</h2><div class="grid"><figure style="--w:960px"><figcaption><b>CodeBox</b><span>Copyable request, mono</span></figcaption><iframe title="CodeBox" loading="lazy" style="height:296px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=296 subtitle=&quot;Copyable request, mono&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>CodeBox — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.CodeBox,{label:'Request',code:D.ceHow.code}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:700px"><figcaption><b>InMemory</b><span>The tribute: a Human-layer window that thanks Adam Robinson for the MoltSets pattern</span></figcaption><iframe title="InMemory" loading="lazy" style="height:780px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=780 width=700 subtitle=&quot;The tribute: a Human-layer window that thanks Adam Robinson for the MoltSets pattern&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>InMemory — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},
+  h(P.Window,{title:'In memory',layer:'human',path:'/desk/in-memory',focused:true,controls:false,style:{height:720}},h(P.InMemory)))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:820px"><figcaption><b>KeyRow</b><span>Masked keys, never shown in full after creation</span></figcaption><iframe title="KeyRow" loading="lazy" style="height:380px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=380 width=820 subtitle=&quot;Masked keys, never shown in full after creation&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>KeyRow — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'API and MCP',layer:'system',path:'/desk/api',tabs:['Keys','Claude connect','How it works'],style:{height:320}},D.renderApi))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:900px"><figcaption><b>MemberRow</b><span>People on the account</span></figcaption><iframe title="MemberRow" loading="lazy" style="height:350px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=350 width=900 subtitle=&quot;People on the account&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>MemberRow — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Account',layer:'foundation',path:'/desk/account',tabs:['People','Details'],style:{height:290}},D.renderAccount))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:760px"><figcaption><b>ProductPanels</b><span>The repeating product window: Usage, Plans, How it works</span></figcaption><iframe title="ProductPanels" loading="lazy" style="height:700px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=700 width=760 subtitle=&quot;The repeating product window: Usage, Plans, How it works&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ProductPanels — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Content Engine',layer:'system',path:'/desk/content-engine',tabs:P.PRODUCT_TABS,style:{height:640}},function(t){return h(P.ProductPanels,{tab:t,stats:D.ceStats,usage:D.usage,plan:D.plan,pricing:{locked:true,slider:{label:'Content Engine minutes'}},how:D.ceHow})}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Receipt</b><span>Billing reads like a receipt</span></figcaption><iframe title="Receipt" loading="lazy" style="height:480px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=480 width=960 subtitle=&quot;Billing reads like a receipt&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Receipt — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Billing',layer:'foundation',path:'/desk/billing',tabs:['Plan &amp; add-ons','Payment method','Invoices'],style:{height:430}},D.renderBilling))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:820px"><figcaption><b>ResourceGrid</b><span>Resources window</span></figcaption><iframe title="ResourceGrid" loading="lazy" style="height:300px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=300 width=820 subtitle=&quot;Resources window&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ResourceGrid — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Resources',layer:'human',path:'/desk/resources',style:{height:250}},h(P.ResourceGrid,{items:D.resources})))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:640px"><figcaption><b>StartHere</b><span>First run: welcome and one question</span></figcaption><iframe title="StartHere" loading="lazy" style="height:470px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=470 width=640 subtitle=&quot;First run: welcome and one question&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>StartHere — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Window,{title:'Start here',layer:'human',path:'/desk/start',style:{height:420}},h(P.StartHere)))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>Steps</b><span>Three numbered steps</span></figcaption><iframe title="Steps" loading="lazy" style="height:210px" srcdoc="<!-- @dsCard group=&quot;Windows&quot; height=210 subtitle=&quot;Three numbered steps&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>Steps — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Steps,{steps:D.howSteps}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<section><h2>Metering</h2><div class="grid"><figure style="--w:1280px"><figcaption><b>PlanCard</b><span>The ladder: six plans, one number that changes</span></figcaption><iframe title="PlanCard" loading="lazy" style="height:900px" srcdoc="<!-- @dsCard group=&quot;Metering&quot; height=900 width=1280 subtitle=&quot;The ladder: six plans, one number that changes&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>PlanCard — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.Ladder,{plans:D.plans}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>PlanStrip</b><span>Your plan, and the way up</span></figcaption><iframe title="PlanStrip" loading="lazy" style="height:116px" srcdoc="<!-- @dsCard group=&quot;Metering&quot; height=116 subtitle=&quot;Your plan, and the way up&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>PlanStrip — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.PlanStrip,D.plan))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>StatTile</b><span>Numbers lead, mono annotates</span></figcaption><iframe title="StatTile" loading="lazy" style="height:180px" srcdoc="<!-- @dsCard group=&quot;Metering&quot; height=180 subtitle=&quot;Numbers lead, mono annotates&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>StatTile — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.StatGrid,{stats:D.ceStats}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>UnitSlider</b><span>Add-ons by the minute: open and locked</span></figcaption><iframe title="UnitSlider" loading="lazy" style="height:350px" srcdoc="<!-- @dsCard group=&quot;Metering&quot; height=350 subtitle=&quot;Add-ons by the minute: open and locked&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>UnitSlider — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:24}},
+  h('div',{className:'pos-plan'},h(P.UnitSlider,{label:'Content Engine minutes'})),
+  h('div',{className:'pos-plan'},h(P.UnitSlider,{label:'Paid Ads minutes',locked:true})))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>UsageChart</b><span>Charged vs free, per day, with a table view</span></figcaption><iframe title="UsageChart" loading="lazy" style="height:350px" srcdoc="<!-- @dsCard group=&quot;Metering&quot; height=350 subtitle=&quot;Charged vs free, per day, with a table view&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>UsageChart — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.UsageChart,{data:D.usage,sample:true}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<section><h2>Site</h2><div class="grid"><figure style="--w:1100px"><figcaption><b>ClosingBand</b><span>Closing call to action inside the frame</span></figcaption><iframe title="ClosingBand" loading="lazy" style="height:350px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=350 width=1100 subtitle=&quot;Closing call to action inside the frame&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ClosingBand — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.ClosingBand))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:960px"><figcaption><b>CookieBar</b><span>Reject and accept carry equal weight</span></figcaption><iframe title="CookieBar" loading="lazy" style="height:130px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=130 width=960 subtitle=&quot;Reject and accept carry equal weight&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>CookieBar — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.CookieBar))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:900px"><figcaption><b>FaqList</b><span>Search, topic chips, one answer open at a time</span></figcaption><iframe title="FaqList" loading="lazy" style="height:640px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=640 width=900 subtitle=&quot;Search, topic chips, one answer open at a time&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>FaqList — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.FaqList,{items:D.faq}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:700px"><figcaption><b>NotFound</b><span>404 as a closed window</span></figcaption><iframe title="NotFound" loading="lazy" style="height:330px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=330 width=700 subtitle=&quot;404 as a closed window&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>NotFound — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad',style:{maxWidth:640}},h(P.NotFound))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:1280px"><figcaption><b>ProofStrip</b><span>Mechanics as proof: true by definition, no invented stats</span></figcaption><iframe title="ProofStrip" loading="lazy" style="height:190px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=190 width=1280 subtitle=&quot;Mechanics as proof: true by definition, no invented stats&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>ProofStrip — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pos-pad'},h(P.ProofStrip,{items:D.proof}))
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:1280px"><figcaption><b>SiteFooter</b><span>Footer with the legal fine print</span></figcaption><iframe title="SiteFooter" loading="lazy" style="height:370px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=370 width=1280 subtitle=&quot;Footer with the legal fine print&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>SiteFooter — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.SiteFooter)
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:1280px"><figcaption><b>SiteHero</b><span>The live desk hero</span></figcaption><iframe title="SiteHero" loading="lazy" style="height:720px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=720 width=1280 subtitle=&quot;The live desk hero&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>SiteHero — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.SiteHero,{title:D.hero.title,lede:D.hero.lede,fine:D.hero.fine,aside:D.hero.aside,windows:D.heroWindows()})
+);
+</script>
+</body>
+</html>
+"></iframe></figure><figure style="--w:1280px"><figcaption><b>SiteNav</b><span>practiceos.site navigation</span></figcaption><iframe title="SiteNav" loading="lazy" style="height:90px" srcdoc="<!-- @dsCard group=&quot;Site&quot; height=90 width=1280 subtitle=&quot;practiceos.site navigation&quot; -->
+<!doctype html>
+<html data-theme=&quot;ink&quot;>
+<head><meta charset=&quot;utf-8&quot;><title>SiteNav — preview</title>
+<style></style><link rel=&quot;stylesheet&quot; href=&quot;../tokens/tokens.css&quot;><link rel=&quot;stylesheet&quot; href=&quot;../components/bundle.css&quot;><script src=&quot;../vendor/react.production.min.js&quot;></script><script src=&quot;../vendor/react-dom.production.min.js&quot;></script><script src=&quot;../components/bundle.js&quot;></script></head>
+<body>
+<div id=&quot;root&quot;></div>
+<script>
+var P=window.PracticeOS,h=React.createElement,D=P.demo;
+function row(items,st){return h('div',{className:'pos-row',style:st},items)}
+ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.SiteNav,{current:'Pricing'})
+);
+</script>
+</body>
+</html>
+"></iframe></figure></div></section>
+<script>
+  document.getElementById('theme').addEventListener('click', function (e) {
+    var next = document.documentElement.getAttribute('data-theme') === 'ink' ? 'paper' : 'ink';
+    document.documentElement.setAttribute('data-theme', next);
+    e.target.textContent = next === 'ink' ? 'Show Paper' : 'Show Ink';
+    document.querySelectorAll('iframe').forEach(function (f) { try { f.contentDocument.documentElement.setAttribute('data-theme', next); } catch (err) {} });
+  });
+</script>
+</body>
+</html>
