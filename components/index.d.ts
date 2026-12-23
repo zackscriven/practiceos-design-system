@@ -81,9 +81,12 @@ export declare function UsageChart(props: UsageChartProps): React.ReactElement;
 export interface PlanStripProps { plan?: string; note?: string; cta?: string; onCta?: () => void }
 export declare function PlanStrip(props: PlanStripProps): React.ReactElement;
 
-export interface PlanCardProps { name: string; price: string; per?: string; unit?: string; who?: string; points?: string[]; cta?: string; ctaVariant?: ButtonProps['variant']; featured?: boolean; featuredLabel?: string; onCta?: () => void }
+export interface PlanCardProps { name: string; price: string; prefix?: string; per?: string; unit?: string; who?: string; points?: string[]; cta?: string; ctaVariant?: ButtonProps['variant']; featured?: boolean; featuredLabel?: string; onCta?: () => void }
 export declare function PlanCard(props: PlanCardProps): React.ReactElement;
 export declare function Ladder(props: { plans: PlanCardProps[] }): React.ReactElement;
+export interface PlanFamily { name: string; lede?: string; plans: PlanCardProps[] }
+export interface PlanFamiliesProps { families: PlanFamily[]; contact?: string }
+export declare function PlanFamilies(props: PlanFamiliesProps): React.ReactElement;
 
 export interface UnitSliderProps { label?: string; steps?: number[]; defaultIndex?: number; unit?: string; price?: (minutes: number) => string; locked?: boolean; lockedText?: string; cta?: string; onCta?: () => void }
 export declare function UnitSlider(props: UnitSliderProps): React.ReactElement;
@@ -118,7 +121,7 @@ export declare function ResourceGrid(props: ResourceGridProps): React.ReactEleme
 export type SiteLink = string | { label: string; href: string }
 export interface SiteNavProps { links?: SiteLink[]; current?: string | null; onStart?: () => void; home?: string }
 export declare function SiteNav(props: SiteNavProps): React.ReactElement;
-export interface SiteHeroProps { kicker?: string; title: string; lede: string; primary?: string; secondary?: string; fine?: string; aside?: string; windows?: DeskWindow[]; stageHeight?: number }
+export interface SiteHeroProps { kicker?: string; title: string; lede: string; primary?: string; secondary?: string; onPrimary?: () => void; onSecondary?: () => void; fine?: string; aside?: string; windows?: DeskWindow[]; stageHeight?: number }
 export declare function SiteHero(props: SiteHeroProps): React.ReactElement;
 export declare function Section(props: { id?: string; kicker?: string; title?: string; lede?: string; children?: React.ReactNode }): React.ReactElement;
 export interface ProofStripProps { items: { label: string; value: string; note?: string }[] }
@@ -147,6 +150,9 @@ export declare function ResourcesBody(): JSX.Element;
 /** The demo desk plus the Resources and In memory windows (neither shows in the Stack). */
 export declare function consoleWindows(): DeskWindow[];
 export declare const TRIBUTE_URL: string;
-export interface PlanConfig { status?: string; currency?: string; plans: { id: string; name: string; price: number | 'custom' | null; per?: string; unit?: string; who?: string; points?: string[]; cta?: string; featured?: boolean }[]; addons?: { id: string; label: string; steps: number[] }[] }
-/** Turns config/plans.json into `Ladder` / `PlanCard` props. A null price shows as `$XX`. */
+export interface PlanConfigPlan { id: string; name: string; price: number | 'custom' | null; from?: boolean; per?: string; unit?: string; who?: string; points?: string[]; cta?: string; featured?: boolean }
+export interface PlanConfig { status?: string; currency?: string; families: { id: string; name: string; lede?: string; plans: PlanConfigPlan[] }[]; contact?: string; addons?: { id: string; label: string; steps: number[] }[] }
+/** Turns the plan config into `PlanFamilies` props. A null price shows as `$XX`; `from` adds a FROM prefix. */
+export declare function familiesFromConfig(cfg: PlanConfig): PlanFamily[];
+/** The same plans as one flat list, for `Ladder`. */
 export declare function plansFromConfig(cfg: PlanConfig): PlanCardProps[];

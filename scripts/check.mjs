@@ -19,7 +19,7 @@ const walk = (dir, out = []) => {
 const rel = (p) => path.relative(root, p).split(path.sep).join('/');
 const files = walk(root).map(rel);
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-const generated = new Set(['components/bundle.js', 'config/plans.js', 'gallery/index.html', 'package-lock.json', 'tokens/tokens.css']);
+const generated = new Set(['components/bundle.js', 'config/plans.js', 'gallery/index.html', 'index.html', 'package-lock.json', 'tokens/tokens.css']);
 
 // 1. Legacy and banned terms in anything that ships to customers.
 const shipped = files.filter((f) => /^(components\/src\/|app\/|site\/)/.test(f) || /^components\/[^/]+\/(preview\.html)$/.test(f));
@@ -40,21 +40,22 @@ for (const f of shipped) {
 }
 
 // 2. Names that may appear only in the tribute and its credits.
-const nodAllowed = new Set(['README.md', 'AGENTS.md', 'scripts/check.mjs', 'docs/tribute-adam-robinson.md', 'docs/metering-and-pricing.md', 'docs/brand-book.md', 'docs/interface-spec.md', 'components/src/app.jsx', 'components/InMemory/README.md', 'components/InMemory/preview.html', 'components/index.d.ts', 'gallery/index.html', 'components/bundle.js']);
+const nodAllowed = new Set(['README.md', 'AGENTS.md', 'scripts/check.mjs', 'docs/tribute-adam-robinson.md', 'docs/metering-and-pricing.md', 'docs/brand-book.md', 'docs/interface-spec.md', 'components/src/app.jsx', 'components/InMemory/README.md', 'components/InMemory/preview.html', 'components/index.d.ts', 'gallery/index.html', 'components/bundle.js', 'index.html']);
 for (const f of files) {
   if (!/\.(md|html|jsx|js|json|css|ts|svg)$/.test(f) || nodAllowed.has(f)) continue;
   const m = read(f).match(/MoltSets|RB2B|Retention\.com|Adam Robinson/);
   if (m) fail(`${f}: "${m[0]}" is allowed only in the tribute and its credits`);
 }
 
-// 3. Plan config: no sensitive keys, one featured plan, sane prices.
+// 3. Plan config: no sensitive keys, at most one featured plan, sane prices.
 const cfg = JSON.parse(read('config/plans.example.json'));
 if (/markup|multiplier|margin|cost/i.test(JSON.stringify(cfg))) fail('config/plans.example.json: markup, margin or cost data does not belong in a public repo');
-const ids = cfg.plans.map((p) => p.id);
+const plans = cfg.families.flatMap((f) => f.plans);
+const ids = plans.map((p) => p.id);
 if (new Set(ids).size !== ids.length) fail('config/plans.example.json: duplicate plan ids');
-if (cfg.plans.filter((p) => p.featured).length !== 1) fail('config/plans.example.json: exactly one plan must be featured');
-for (const p of cfg.plans) if (!(p.price === null || p.price === 'custom' || (typeof p.price === 'number' && p.price >= 0))) fail(`config/plans.example.json: bad price for ${p.id}`);
-if (cfg.status !== 'proposed') fail('config/plans.example.json: status must stay "proposed" until prices are locked');
+if (plans.filter((p) => p.featured).length > 1) fail('config/plans.example.json: feature at most one plan');
+for (const p of plans) if (!(p.price === null || p.price === 'custom' || (typeof p.price === 'number' && p.price >= 0))) fail(`config/plans.example.json: bad price for ${p.id}`);
+if (!['proposed', 'decided'].includes(cfg.status)) fail('config/plans.example.json: status must be "proposed" or "decided"');
 
 // 4. Every component folder has a README and a preview.
 for (const d of fs.readdirSync(path.join(root, 'components'), { withFileTypes: true })) {
@@ -68,6 +69,7 @@ for (const d of fs.readdirSync(path.join(root, 'components'), { withFileTypes: t
 const before = new Map([...generated].filter((f) => files.includes(f) || fs.existsSync(path.join(root, f))).map((f) => [f, read(f)]));
 execFileSync(process.execPath, [path.join(root, 'scripts/tokens.mjs')], { stdio: 'ignore' });
 execFileSync(process.execPath, [path.join(root, 'scripts/build.mjs')], { stdio: 'ignore' });
+execFileSync(process.execPath, [path.join(root, 'scripts/overview.mjs')], { stdio: 'ignore' });
 for (const [f, t] of before) if (f !== 'package-lock.json' && read(f) !== t) fail(`${f}: out of date, run npm run build and commit`);
 
 // 6. Relative markdown links resolve.

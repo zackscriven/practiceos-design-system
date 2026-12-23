@@ -71,18 +71,22 @@ export function consoleWindows() {
 
 /* ---------- plans config -> PlanCard props ---------- */
 const money = (n) => (n === null || n === undefined ? '$XX' : '$' + Number(n).toLocaleString('en-US'));
+const toCard = (p) => ({
+  name: p.name,
+  price: p.price === 'custom' ? 'Custom' : money(p.price),
+  prefix: p.from ? 'FROM' : undefined,
+  per: p.price === 'custom' || p.price === 0 ? '' : p.per || '/ MO',
+  unit: p.unit,
+  who: p.who,
+  points: p.points || [],
+  cta: p.cta,
+  featured: !!p.featured,
+});
+/* The plan config, grouped by product family: props for PlanFamilies. */
+export function familiesFromConfig(cfg) {
+  return ((cfg && cfg.families) || []).map((f) => ({ name: f.name, lede: f.lede, plans: f.plans.map(toCard) }));
+}
+/* Every plan in one flat list: props for Ladder. */
 export function plansFromConfig(cfg) {
-  return (cfg && cfg.plans ? cfg.plans : []).map((p) => {
-    const custom = p.price === 'custom';
-    return {
-      name: p.name,
-      price: custom ? 'Custom' : money(p.price),
-      per: custom || p.price === 0 ? '' : p.per || '/ MO',
-      unit: p.unit,
-      who: p.who,
-      points: p.points || [],
-      cta: p.cta,
-      featured: !!p.featured,
-    };
-  });
+  return familiesFromConfig(cfg).reduce((all, f) => all.concat(f.plans), []);
 }

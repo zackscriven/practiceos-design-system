@@ -18,7 +18,7 @@
 <script>
   /* Home page. Sample copy lives in PracticeOS.demo; swap in your own. */
   var P = window.PracticeOS, h = React.createElement, D = P.demo;
-  var plans = P.plansFromConfig(window.PRACTICEOS_PLANS);
+  var cfg = window.PRACTICEOS_PLANS, families = P.familiesFromConfig(cfg);
   var nav = [{ label: 'Pricing', href: 'pricing.html' }, { label: 'How it works', href: '#how' }, { label: 'FAQ', href: '#faq' }, { label: 'Docs', href: '#' }];
 
   function Page() {
@@ -26,11 +26,11 @@
     var wrap = function (el) { return h('div', { className: 'pos-site' }, h('div', { className: 'pos-wrap' }, el)); };
     return h(React.Fragment, null,
       h(P.SiteNav, { links: nav, home: 'index.html' }),
-      h(P.SiteHero, { title: D.hero.title, lede: D.hero.lede, fine: D.hero.fine, aside: D.hero.aside, windows: D.heroWindows() }),
+      h(P.SiteHero, { title: D.hero.title, lede: D.hero.lede, fine: D.hero.fine, aside: D.hero.aside, windows: D.heroWindows(), onSecondary: function () { document.getElementById('plans').scrollIntoView(); } }),
       wrap(h(P.ProofStrip, { items: D.proof })),
-      h(P.Section, { id: 'plans', kicker: 'Plans', title: 'Start free. Move up when the work does.', lede: 'Every plan opens every window. What changes is the grant and the pace.' }, h(P.Ladder, { plans: plans })),
+      h(P.Section, { id: 'plans', kicker: 'Plans', title: 'Start free. Add what you need.', lede: 'A website, the platform, content you make yourself, or content and growth we run with you.' }, h(P.PlanFamilies, { families: families, contact: cfg.contact })),
       h(P.Section, { id: 'how', kicker: 'How it works', title: 'Three steps, one desk.' }, h(P.Steps, { steps: D.howSteps })),
-      h(P.Section, { kicker: 'Ways to plug in', title: 'The desk, the API, or Claude.' }, h(P.ResourceGrid, { items: D.ways, size: 'lg' })),
+      h(P.Section, { kicker: 'Ways to plug in', title: 'The desk, the API, or Claude.' }, h(P.ResourceGrid, { items: D.ways.map(function (w) { return w.chip === 'APP' ? Object.assign({ href: '../app/index.html' }, w) : w; }), size: 'lg' })),
       h(P.Section, { id: 'faq', kicker: 'FAQ', title: 'Plain answers.' }, h(P.FaqList, { items: D.faq })),
       wrap(h(P.ClosingBand)),
       h(P.SiteFooter, { columns: {

@@ -6,7 +6,7 @@ PracticeOS is one visual system for everything the product makes: the sales site
 - Put the operating company's legal name in fine print, legal pages and invoices only. Never in a headline or lockup.
 - Use only the logo assets in `assets/logos/`, or the `Logo` component in a UI.
 
-This system is standalone. It replaces the earlier Private Practice Collective design system, and nothing here depends on it. See [migrating-from-ppc.md](migrating-from-ppc.md) if you are moving over.
+This system is standalone. It replaces an earlier brand system, and nothing here depends on it. See [migrating-to-practiceos.md](migrating-to-practiceos.md) if you are moving over.
 
 **Inherited, and still ours.** Plum, Peach, Mauve and Soft Blush. The peach-framed soft square (the family gene). Nunito. The voice and every ban below.
 

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracticeOS design system</title>
+<link rel="icon" href="assets/logos/practiceos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--text);font-family:var(--font-sans)}
+main{max-width:1200px;margin:0 auto;padding:var(--space-6) var(--space-5) var(--space-9)}
+section{padding-top:var(--space-8)}
+h1,h2,h3,p,ul{margin:0;padding:0} ul{list-style:none}
+h2{margin-bottom:var(--space-3)}
+.lede{color:var(--text-muted);max-width:640px;margin-bottom:var(--space-5)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:var(--space-6);align-items:center;padding-top:var(--space-5)}
+.hero svg{width:100%;height:auto;display:block} .hero h1{margin-bottom:var(--space-4);text-wrap:balance}
+.frame{fill:none;stroke:var(--accent);stroke-width:1.5}.win{stroke:var(--desk);stroke-width:6;paint-order:stroke}.foundation{fill:var(--chip)}.system{fill:var(--layer-system)}.human{fill:var(--accent)}.bar-p{fill:var(--desk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:var(--space-4)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:var(--space-5)}
+.card,.panel{background:var(--window);color:var(--text);border-radius:var(--radius-lg);box-shadow:inset 0 0 0 1px var(--hairline);padding:var(--space-5)}
+.card{display:flex;flex-direction:column;gap:var(--space-2);text-decoration:none} .card span{color:var(--text-muted)}
+.card:hover{box-shadow:inset 0 0 0 1px var(--control-line)}
+a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.layer{width:48px;height:12px;border-radius:var(--radius-pill);display:block}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--space-3);margin-top:var(--space-4)}
+.sws li{display:flex;gap:var(--space-3);align-items:center;min-width:0} .sws li>span:last-child{min-width:0}
+.sw{width:40px;height:40px;flex:none;border-radius:var(--radius-md);box-shadow:inset 0 0 0 1px var(--control-line)}
+.sws b{display:block;font-size:14px;line-height:20px} code{font:400 12px/18px var(--font-mono);overflow-wrap:anywhere} .sws code{color:var(--text-muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:22px} th,td{text-align:left;vertical-align:top;padding:var(--space-2) var(--space-3) var(--space-2) 0;border-top:1px solid var(--hairline)} td{color:var(--text-muted)}
+details{margin-top:var(--space-5)} summary{cursor:pointer;font-weight:700}
+.ty{padding:var(--space-4) 0;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:var(--space-2);overflow-wrap:anywhere} .meta{font:500 12px/18px var(--font-mono);color:var(--text-muted)}
+.aside{border-left:2px solid var(--accent);padding-left:var(--space-4)}
+.scale li{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;font-size:14px} .scale li>span:last-child{color:var(--text-muted)}
+.bar{height:12px;background:var(--signal);border-radius:3px;flex:none} .rad{width:56px;height:40px;flex:none;background:var(--chip);box-shadow:inset 0 0 0 1px var(--accent)}
+.logo{display:flex;flex-direction:column;gap:var(--space-4)} .logo svg{height:96px;width:auto;max-width:100%;align-self:flex-start}
+.grp{padding:var(--space-4) 0;border-top:1px solid var(--hairline)} .grp ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:var(--space-4);margin-top:var(--space-3)}
+.grp li{display:flex;flex-direction:column;font-size:14px;line-height:22px} .grp li span{color:var(--text-muted)} .grp a{color:var(--signal);font-weight:700}
+.rules{display:grid;gap:var(--space-3)} .rules li{padding-left:28px;position:relative} .rules li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:4px;border-radius:var(--radius-pill);background:var(--accent)}
+@media (max-width:600px){.display-xl{font-size:42px;line-height:46px}.display-lg{font-size:34px;line-height:40px}.display-md{font-size:30px;line-height:36px}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<div>
+<h1 class="display-xl">PracticeOS design system</h1>
+<p class="body-lg lede">One visual system for everything the product makes. The mark is a framed desk with three layers on it, so the product is a framed desk with windows on it.</p>
+</div>
+<svg viewBox="0 0 480 288" aria-hidden="true">
+<rect class="frame" x="16" y="16" width="448" height="256" rx="24"/>
+<rect class="win foundation" x="56" y="44" width="224" height="168" rx="16"/>
+<rect class="bar-p" x="72" y="60" width="32" height="6" rx="3"/>
+<rect class="bar-p" x="72" y="70" width="32" height="6" rx="3"/>
+<rect class="bar-p" x="72" y="80" width="32" height="6" rx="3"/>
+<rect class="win system" x="200" y="84" width="232" height="160" rx="16"/>
+<rect class="bar-p" x="216" y="100" width="32" height="6" rx="3"/>
+<rect class="bar-p" x="216" y="110" width="32" height="6" rx="3"/>
+<rect class="bar-p" x="216" y="120" width="32" height="6" rx="3"/>
+<rect class="win human" x="112" y="152" width="176" height="96" rx="16"/>
+<rect class="bar-p" x="128" y="168" width="32" height="6" rx="3"/>
+<rect class="bar-p" x="128" y="178" width="32" height="6" rx="3"/>
+<rect class="bar-p" x="128" y="188" width="32" height="6" rx="3"/>
+</svg>
+</div>
+
+<section>
+<h2 class="display-md">Working templates</h2>
+<p class="body lede">These run on the real components, not pictures of them.</p>
+<div class="grid">
+<a class="card" href="app/index.html"><b class="title">The desk</b><span class="small">The app console: draggable windows, Stack, command line, Pace and Minutes.</span></a>
+<a class="card" href="site/index.html"><b class="title">Sales site</b><span class="small">Home page with the live desk in its hero.</span></a>
+<a class="card" href="site/pricing.html"><b class="title">Pricing</b><span class="small">Plans by product family, read from config.</span></a>
+<a class="card" href="gallery/index.html"><b class="title">Component gallery</b><span class="small">All 40 previews on one page.</span></a>
+</div>
+</section>
+
+<section>
+<h2 class="display-md">Three layers</h2>
+<p class="body lede">Every window belongs to one layer, and its title bar lights that bar.</p>
+<div class="grid">
+<div class="panel"><span class="layer" style="background:var(--layer-human)"></span><h3 class="title" style="margin-top:var(--space-4)">Human</h3><p class="small">Weekly Call, Start here, Resources, Talk to a person.</p></div>
+<div class="panel"><span class="layer" style="background:var(--layer-system)"></span><h3 class="title" style="margin-top:var(--space-4)">System</h3><p class="small">Content Engine, Growth System, Launch, Paid Ads, API and MCP.</p></div>
+<div class="panel"><span class="layer" style="background:var(--layer-foundation)"></span><h3 class="title" style="margin-top:var(--space-4)">Foundation</h3><p class="small">Practice Core, Billing, Account.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="display-md">Logo</h2>
+<p class="body lede">Use only these files, or the Logo component in a UI. Clear space on every side is the height of the OS chip.</p>
+<div class="grid">
+<div class="panel logo" style="background:var(--desk)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" width="840" height="240" role="img" aria-label="PracticeOS lockup for Ink">
+  <rect width="840" height="240" fill="#1C1523"/>
+  <g transform="translate(56 58)">
+    <rect width="124" height="124" rx="24" fill="#241B2E"/>
+    <rect x="12" y="12" width="100" height="100" rx="18" fill="none" stroke="#EFCB9D" stroke-width="2.5"/>
+    <rect x="34" y="74" width="56" height="12" rx="6" fill="#554861"/>
+    <rect x="34" y="56" width="56" height="12" rx="6" fill="#A78BC8"/>
+    <rect x="34" y="38" width="56" height="12" rx="6" fill="#EFCB9D"/>
+  </g>
+  <text x="216" y="114" font-family="Nunito, sans-serif" font-size="48" font-weight="800" fill="#F2EDF7">Practice</text>
+  <g transform="translate(420 74)">
+    <rect width="86" height="52" rx="12" fill="#554861"/>
+    <rect x="4" y="4" width="78" height="44" rx="9" fill="none" stroke="#EFCB9D" stroke-width="1.5"/>
+    <text x="43" y="36" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="28" font-weight="700" letter-spacing="2" fill="#FFFFFF">OS</text>
+  </g>
+  <text x="219" y="151" font-family="'Spline Sans Mono', monospace" font-size="13" font-weight="600" letter-spacing="4" fill="#A78BC8">THE OPERATING LAYER</text>
+</svg><span class="meta">practiceos-logo-dark-bg.svg</span></div>
+<div class="panel logo" data-theme="paper"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 200" width="780" height="200" role="img" aria-label="PracticeOS lockup for Paper">
+  <g transform="translate(36 38)">
+    <rect width="124" height="124" rx="24" fill="#1C1523"/>
+    <rect x="12" y="12" width="100" height="100" rx="18" fill="none" stroke="#EFCB9D" stroke-width="2.5"/>
+    <rect x="34" y="74" width="56" height="12" rx="6" fill="#554861"/>
+    <rect x="34" y="56" width="56" height="12" rx="6" fill="#A78BC8"/>
+    <rect x="34" y="38" width="56" height="12" rx="6" fill="#EFCB9D"/>
+  </g>
+  <text x="196" y="94" font-family="Nunito, sans-serif" font-size="48" font-weight="800" fill="#241B29">Practice</text>
+  <g transform="translate(400 54)">
+    <rect width="86" height="52" rx="12" fill="#554861"/>
+    <rect x="4" y="4" width="78" height="44" rx="9" fill="none" stroke="#EFCB9D" stroke-width="1.5"/>
+    <text x="43" y="36" text-anchor="middle" font-family="'Spline Sans Mono', monospace" font-size="28" font-weight="700" letter-spacing="2" fill="#FFFFFF">OS</text>
+  </g>
+  <text x="199" y="131" font-family="'Spline Sans Mono', monospace" font-size="13" font-weight="600" letter-spacing="4" fill="#7C666B">THE OPERATING LAYER</text>
+</svg><span class="meta">practiceos-logo-primary-horizontal.svg</span></div>
+<div class="panel logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 124" width="124" height="124" role="img" aria-label="PracticeOS mark">
+  <rect width="124" height="124" rx="24" fill="#1C1523"/>
+  <rect x="12" y="12" width="100" height="100" rx="18" fill="none" stroke="#EFCB9D" stroke-width="2.5"/>
+  <rect x="34" y="74" width="56" height="12" rx="6" fill="#554861"/>
+  <rect x="34" y="56" width="56" height="12" rx="6" fill="#A78BC8"/>
+  <rect x="34" y="38" width="56" height="12" rx="6" fill="#EFCB9D"/>
+</svg><span class="meta">practiceos-mark.svg</span></div>
+</div>
+</section>
+
+<section>
+<h2 class="display-md">Colour</h2>
+<p class="body lede">Ink is the default. Paper is for long reading: terms, docs, receipts and invoices.</p>
+<div class="two">
+<div class="panel" data-theme="ink"><h3 class="heading">Ink</h3><ul class="sws"><li><span class="sw" style="background:var(--desk)"></span><span><b>desk</b><code>#1C1523</code></span></li><li><span class="sw" style="background:var(--window)"></span><span><b>window</b><code>#241B2E</code></span></li><li><span class="sw" style="background:var(--well)"></span><span><b>well</b><code>#1C1523</code></span></li><li><span class="sw" style="background:var(--tint)"></span><span><b>tint</b><code>#241B2E</code></span></li><li><span class="sw" style="background:var(--text)"></span><span><b>text</b><code>#F2EDF7</code></span></li><li><span class="sw" style="background:var(--text-muted)"></span><span><b>text-muted</b><code>rgba(242,237,247,.64)</code></span></li><li><span class="sw" style="background:var(--signal)"></span><span><b>signal</b><code>#A78BC8</code></span></li><li><span class="sw" style="background:var(--signal-strong)"></span><span><b>signal-strong</b><code>#C7B5E3</code></span></li><li><span class="sw" style="background:var(--on-signal)"></span><span><b>on-signal</b><code>#1C1523</code></span></li><li><span class="sw" style="background:var(--accent)"></span><span><b>accent</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--on-accent)"></span><span><b>on-accent</b><code>#1C1523</code></span></li><li><span class="sw" style="background:var(--frame-focus)"></span><span><b>frame-focus</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--hairline)"></span><span><b>hairline</b><code>rgba(167,139,200,.22)</code></span></li><li><span class="sw" style="background:var(--control-line)"></span><span><b>control-line</b><code>rgba(167,139,200,.62)</code></span></li><li><span class="sw" style="background:var(--focus-ring)"></span><span><b>focus-ring</b><code>#C7B5E3</code></span></li><li><span class="sw" style="background:var(--chip)"></span><span><b>chip</b><code>#554861</code></span></li><li><span class="sw" style="background:var(--on-chip)"></span><span><b>on-chip</b><code>#FFFFFF</code></span></li><li><span class="sw" style="background:var(--layer-human)"></span><span><b>layer-human</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--layer-system)"></span><span><b>layer-system</b><code>#A78BC8</code></span></li><li><span class="sw" style="background:var(--layer-foundation)"></span><span><b>layer-foundation</b><code>#8B7E96</code></span></li><li><span class="sw" style="background:var(--logo-tagline)"></span><span><b>logo-tagline</b><code>#A78BC8</code></span></li><li><span class="sw" style="background:var(--chart-charged)"></span><span><b>chart-charged</b><code>#A78BC8</code></span></li><li><span class="sw" style="background:var(--chart-free)"></span><span><b>chart-free</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--status-live)"></span><span><b>status-live</b><code>same as signal</code></span></li><li><span class="sw" style="background:var(--status-attention)"></span><span><b>status-attention</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--status-alert)"></span><span><b>status-alert</b><code>#EFA2A4</code></span></li><li><span class="sw" style="background:var(--scrim)"></span><span><b>scrim</b><code>rgba(28,21,35,.72)</code></span></li></ul></div>
+<div class="panel" data-theme="paper"><h3 class="heading">Paper</h3><ul class="sws"><li><span class="sw" style="background:var(--desk)"></span><span><b>desk</b><code>#FFFFFF</code></span></li><li><span class="sw" style="background:var(--window)"></span><span><b>window</b><code>#FFFFFF</code></span></li><li><span class="sw" style="background:var(--well)"></span><span><b>well</b><code>#FFFFFF</code></span></li><li><span class="sw" style="background:var(--tint)"></span><span><b>tint</b><code>#F7E8E5</code></span></li><li><span class="sw" style="background:var(--text)"></span><span><b>text</b><code>#241B29</code></span></li><li><span class="sw" style="background:var(--text-muted)"></span><span><b>text-muted</b><code>#7C666B</code></span></li><li><span class="sw" style="background:var(--signal)"></span><span><b>signal</b><code>#554861</code></span></li><li><span class="sw" style="background:var(--signal-strong)"></span><span><b>signal-strong</b><code>#3A3044</code></span></li><li><span class="sw" style="background:var(--on-signal)"></span><span><b>on-signal</b><code>#FFFFFF</code></span></li><li><span class="sw" style="background:var(--accent)"></span><span><b>accent</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--on-accent)"></span><span><b>on-accent</b><code>#1C1523</code></span></li><li><span class="sw" style="background:var(--frame-focus)"></span><span><b>frame-focus</b><code>#554861</code></span></li><li><span class="sw" style="background:var(--hairline)"></span><span><b>hairline</b><code>rgba(85,72,97,.16)</code></span></li><li><span class="sw" style="background:var(--control-line)"></span><span><b>control-line</b><code>#8B7E96</code></span></li><li><span class="sw" style="background:var(--focus-ring)"></span><span><b>focus-ring</b><code>#3A3044</code></span></li><li><span class="sw" style="background:var(--chip)"></span><span><b>chip</b><code>#554861</code></span></li><li><span class="sw" style="background:var(--on-chip)"></span><span><b>on-chip</b><code>#FFFFFF</code></span></li><li><span class="sw" style="background:var(--layer-human)"></span><span><b>layer-human</b><code>#EFCB9D</code></span></li><li><span class="sw" style="background:var(--layer-system)"></span><span><b>layer-system</b><code>#A78BC8</code></span></li><li><span class="sw" style="background:var(--layer-foundation)"></span><span><b>layer-foundation</b><code>#554861</code></span></li><li><span class="sw" style="background:var(--logo-tagline)"></span><span><b>logo-tagline</b><code>#7C666B</code></span></li><li><span class="sw" style="background:var(--chart-charged)"></span><span><b>chart-charged</b><code>#554861</code></span></li><li><span class="sw" style="background:var(--chart-free)"></span><span><b>chart-free</b><code>#8B7E96</code></span></li><li><span class="sw" style="background:var(--status-live)"></span><span><b>status-live</b><code>same as signal</code></span></li><li><span class="sw" style="background:var(--status-attention)"></span><span><b>status-attention</b><code>#B89968</code></span></li><li><span class="sw" style="background:var(--status-alert)"></span><span><b>status-alert</b><code>#A23B50</code></span></li><li><span class="sw" style="background:var(--scrim)"></span><span><b>scrim</b><code>rgba(36,27,41,.40)</code></span></li></ul></div>
+</div>
+<details><summary>When to use each colour</summary><table><tbody><tr><th scope="row"><code>desk</code></th><td>The desk and page ground. Ink is the brand's dominant dark (#1C1523); Paper is white. The whole app sits on it, inside the peach frame.</td></tr><tr><th scope="row"><code>window</code></th><td>Window bodies, cards, menus and the layer bar. One raised tier only: never stack a lighter surface on top of window.</td></tr><tr><th scope="row"><code>well</code></th><td>Inset areas inside a window: stat tiles, chart plots, code boxes. Always paired with a hairline ring so it reads as recessed on Paper.</td></tr><tr><th scope="row"><code>tint</code></th><td>Soft strip for hover washes, open FAQ rows and table zebra. Paper value is Soft Blush. On Paper tint, use text (text-muted measures 4.44:1 there).</td></tr><tr><th scope="row"><code>text</code></th><td>Primary text and numbers on desk, window, well and tint. Ink value is never pure white.</td></tr><tr><th scope="row"><code>text-muted</code></th><td>Secondary text, axis labels, mono annotations, footer links on desk, window and well (6.6:1+ on Ink, 5.3:1 on Paper). Paper value is Mauve.</td></tr><tr><th scope="row"><code>signal</code></th><td>The system layer and every interactive accent: links, primary button fill, current tab, live state, charged usage. Iris on Ink, Plum on Paper. Text in signal reads on desk, window and well (5.6:1+).</td></tr><tr><th scope="row"><code>signal-strong</code></th><td>Hover and pressed state of anything in signal.</td></tr><tr><th scope="row"><code>on-signal</code></th><td>Text and icons on a signal or signal-strong fill (6.1:1+ on Ink, 8.4:1+ on Paper).</td></tr><tr><th scope="row"><code>accent</code></th><td>Peach. The family gene: frames, thin rules, the human layer, 'Talk to a person'. Decorative on Paper (low contrast on white): never the only cue there.</td></tr><tr><th scope="row"><code>on-accent</code></th><td>Text on a peach fill (11.6:1).</td></tr><tr><th scope="row"><code>frame-focus</code></th><td>The inner frame on the focused window and the 'most chosen' plan. Peach on Ink (10.8:1), Plum on Paper (8.4:1) so it carries meaning in both.</td></tr><tr><th scope="row"><code>hairline</code></th><td>Window borders, dividers, well rings, chart grid. Decorative only; never the sole boundary of a control.</td></tr><tr><th scope="row"><code>control-line</code></th><td>Borders of inputs, sliders, unchecked choices and secondary buttons: 3:1 on window (and desk / well).</td></tr><tr><th scope="row"><code>focus-ring</code></th><td>Keyboard focus: 2px solid ring with a 2px gap. 8.7:1+ on Ink grounds, 10.4:1+ on Paper.</td></tr><tr><th scope="row"><code>chip</code></th><td>Fill of product chips and the OS chip: Plum, same in both themes.</td></tr><tr><th scope="row"><code>on-chip</code></th><td>Mono monogram letters inside a chip (8.4:1 on Plum).</td></tr><tr><th scope="row"><code>layer-human</code></th><td>Human layer (peach): the person-to-person windows, Weekly Call, Start here, support.</td></tr><tr><th scope="row"><code>layer-system</code></th><td>System layer (iris): metered product windows, Content Engine, Growth System, Launch, Paid Ads, API &amp; MCP. A fill only on Paper.</td></tr><tr><th scope="row"><code>layer-foundation</code></th><td>Foundation layer: Practice Core, Billing, Account. Lightened plum on Ink so the bar stays visible (4.3:1 on window).</td></tr><tr><th scope="row"><code>logo-tagline</code></th><td>THE OPERATING LAYER tagline under the wordmark, as the source lockups set it: Iris on Ink, Mauve on Paper.</td></tr><tr><th scope="row"><code>chart-charged</code></th><td>Usage chart: minutes charged for finished work. Validated with chart-free for colour-blind separation on well in each theme.</td></tr><tr><th scope="row"><code>chart-free</code></th><td>Usage chart: free runs where nothing was produced. Peach on Ink, lightened plum on Paper (3.8:1 on white).</td></tr><tr><th scope="row"><code>status-live</code></th><td>Dot beside a LIVE / RUNNING status word. Always with the word.</td></tr><tr><th scope="row"><code>status-attention</code></th><td>Dot beside NEAR LIMIT / PENDING. Always with the word; the dot is decorative on Paper.</td></tr><tr><th scope="row"><code>status-alert</code></th><td>Errors only: failed payment, revoked key, blocked run. Text-safe on desk, window and well. Proposed addition (the family has no alert hue).</td></tr><tr><th scope="row"><code>scrim</code></th><td>Behind modal sheets and the mobile window sheet.</td></tr></tbody></table></details>
+</section>
+
+<section>
+<h2 class="display-md">Type</h2>
+<p class="body lede">Nunito carries everything human. Spline Sans Mono is the system voice.</p>
+<div class="ty"><span class="meta">display-xl · 61px/64px · 800</span><span class="display-xl">Your practice's growth, on one desk.</span></div><div class="ty"><span class="meta">display-lg · 49px/54px · 800</span><span class="display-lg">Send a recording. Get clips back.</span></div><div class="ty"><span class="meta">display-md · 39px/44px · 800</span><span class="display-md">Three steps, one desk.</span></div><div class="ty"><span class="meta">heading · 25px/32px · 800</span><span class="heading">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">title · 20px/28px · 700</span><span class="title">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">metric · 39px/40px · 800</span><span class="metric">412</span></div><div class="ty"><span class="meta">body-lg · 18px/28px · 600</span><span class="body-lg">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">body · 16px/26px · 600</span><span class="body">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">reading · 17px/28px · 500</span><span class="reading">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">small · 14px/22px · 600</span><span class="small">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">button · 15px/20px · 700</span><span class="button">Charged only for finished work. Free when nothing was made.</span></div><div class="ty"><span class="meta">kicker · 12px/16px · 600</span><span class="kicker">USAGE · THIS PERIOD</span></div><div class="ty"><span class="meta">label · 13px/18px · 500</span><span class="label">MIN · /desk/core</span></div><div class="ty"><span class="meta">data · 13px/20px · 400</span><span class="data">2026-12-01   120   40</span></div><div class="ty"><span class="meta">code · 13px/22px · 400</span><span class="code">open /desk/content-engine</span></div><div class="ty"><span class="meta">aside · 20px/30px · 600</span><span class="aside">Built for people who would rather be doing the work.</span></div>
+</section>
+
+<section>
+<h2 class="display-md">Space and shape</h2>
+<p class="body lede">A 4px base, and radii taken from the mark.</p>
+<div class="two"><ul class="panel scale"><li><span class="bar" style="width:var(--space-1)"></span><code>space-1</code><span>4px</span></li><li><span class="bar" style="width:var(--space-2)"></span><code>space-2</code><span>8px</span></li><li><span class="bar" style="width:var(--space-3)"></span><code>space-3</code><span>12px</span></li><li><span class="bar" style="width:var(--space-4)"></span><code>space-4</code><span>16px</span></li><li><span class="bar" style="width:var(--space-5)"></span><code>space-5</code><span>24px</span></li><li><span class="bar" style="width:var(--space-6)"></span><code>space-6</code><span>32px</span></li><li><span class="bar" style="width:var(--space-7)"></span><code>space-7</code><span>48px</span></li><li><span class="bar" style="width:var(--space-8)"></span><code>space-8</code><span>64px</span></li><li><span class="bar" style="width:var(--space-9)"></span><code>space-9</code><span>96px</span></li></ul><ul class="panel scale"><li><span class="rad" style="border-radius:var(--radius-sm)"></span><code>radius-sm</code><span>6px</span></li><li><span class="rad" style="border-radius:var(--radius-md)"></span><code>radius-md</code><span>10px</span></li><li><span class="rad" style="border-radius:var(--radius-frame)"></span><code>radius-frame</code><span>12px</span></li><li><span class="rad" style="border-radius:var(--radius-lg)"></span><code>radius-lg</code><span>16px</span></li><li><span class="rad" style="border-radius:var(--radius-xl)"></span><code>radius-xl</code><span>24px</span></li><li><span class="rad" style="border-radius:var(--radius-pill)"></span><code>radius-pill</code><span>999px</span></li></ul></div>
+</section>
+
+<section>
+<h2 class="display-md">Rules that hold everywhere</h2>
+<ul class="rules body" style="margin-top:var(--space-4);max-width:760px">
+<li>The customer word is minutes. Never tokens or credits.</li>
+<li>One focused window, and one primary button per window.</li>
+<li>No gradients, glows, dotted grids, traffic-light dots or emoji.</li>
+<li>No real client data and no invented stats. Prices live in plan config, never in a component.</li>
+<li>Private Practice Collective LLC appears only in fine print and legal pages.</li>
+</ul>
+</section>
+
+<section>
+<h2 class="display-md">Components</h2>
+<p class="body lede">40 previews, grouped by the job they do.</p>
+<div class="grp"><h3 class="title">Brand</h3><ul><li><a href="gallery/index.html#Chip">Chip</a><span>Product monograms in the OS-chip grammar</span></li><li><a href="gallery/index.html#Cover">Cover</a><span>The cover art</span></li><li><a href="gallery/index.html#LayerGlyph">LayerGlyph</a><span>Which layer a window belongs to</span></li><li><a href="gallery/index.html#Logo">Logo</a><span>The lockup, the compact bar lockup and the mark</span></li></ul></div><div class="grp"><h3 class="title">Actions</h3><ul><li><a href="gallery/index.html#Button">Button</a><span>Primary, secondary, quiet, human, danger</span></li><li><a href="gallery/index.html#Kicker">Kicker</a><span>Mono labels and status words</span></li></ul></div><div class="grp"><h3 class="title">Inputs</h3><ul><li><a href="gallery/index.html#ChoiceGroup">ChoiceGroup</a><span>One-tap answers</span></li><li><a href="gallery/index.html#Field">Field</a><span>Label, input, hint or error</span></li></ul></div><div class="grp"><h3 class="title">Desk</h3><ul><li><a href="gallery/index.html#CommandLine">CommandLine</a><span>One bar for questions and commands</span></li><li><a href="gallery/index.html#Desk">Desk</a><span>The whole app: frame, layer bar, Stack, windows, command line. Drag a title bar; grab the frame corner to resize; press / to type.</span></li><li><a href="gallery/index.html#LayerBar">LayerBar</a><span>Logo, Pace, Minutes, account</span></li><li><a href="gallery/index.html#LiveDesk">LiveDesk</a><span>The hero stage: the mark at scale, three real windows</span></li><li><a href="gallery/index.html#MinutesChip">MinutesChip</a><span>Balance, what expires and what doesn't, and the way to buy more</span></li><li><a href="gallery/index.html#PaceMeter">PaceMeter</a><span>Fair use as a cooldown: rolling 5-hour and 7-day windows</span></li><li><a href="gallery/index.html#Stack">Stack</a><span>Product chips by layer: foundation, system, human</span></li><li><a href="gallery/index.html#Tabs">Tabs</a><span>Usage · Plans · How it works</span></li><li><a href="gallery/index.html#Window">Window</a><span>Focused (peach inner frame) beside unfocused</span></li></ul></div><div class="grp"><h3 class="title">Windows</h3><ul><li><a href="gallery/index.html#CodeBox">CodeBox</a><span>Copyable request, mono</span></li><li><a href="gallery/index.html#InMemory">InMemory</a><span>The tribute: a Human-layer window that thanks Adam Robinson for the MoltSets pattern</span></li><li><a href="gallery/index.html#KeyRow">KeyRow</a><span>Masked keys, never shown in full after creation</span></li><li><a href="gallery/index.html#MemberRow">MemberRow</a><span>People on the account</span></li><li><a href="gallery/index.html#ProductPanels">ProductPanels</a><span>The repeating product window: Usage, Plans, How it works</span></li><li><a href="gallery/index.html#Receipt">Receipt</a><span>Billing reads like a receipt</span></li><li><a href="gallery/index.html#ResourceGrid">ResourceGrid</a><span>Resources window</span></li><li><a href="gallery/index.html#StartHere">StartHere</a><span>First run: welcome and one question</span></li><li><a href="gallery/index.html#Steps">Steps</a><span>Three numbered steps</span></li></ul></div><div class="grp"><h3 class="title">Metering</h3><ul><li><a href="gallery/index.html#PlanCard">PlanCard</a><span>One plan: name, price, who it is for. Featured, plain and from-price</span></li><li><a href="gallery/index.html#PlanFamilies">PlanFamilies</a><span>Plans grouped by product family</span></li><li><a href="gallery/index.html#PlanStrip">PlanStrip</a><span>Your plan, and the way up</span></li><li><a href="gallery/index.html#StatTile">StatTile</a><span>Numbers lead, mono annotates</span></li><li><a href="gallery/index.html#UnitSlider">UnitSlider</a><span>Add-ons by the minute: open and locked</span></li><li><a href="gallery/index.html#UsageChart">UsageChart</a><span>Charged vs free, per day, with a table view</span></li></ul></div><div class="grp"><h3 class="title">Site</h3><ul><li><a href="gallery/index.html#ClosingBand">ClosingBand</a><span>Closing call to action inside the frame</span></li><li><a href="gallery/index.html#CookieBar">CookieBar</a><span>Reject and accept carry equal weight</span></li><li><a href="gallery/index.html#FaqList">FaqList</a><span>Search, topic chips, one answer open at a time</span></li><li><a href="gallery/index.html#NotFound">NotFound</a><span>404 as a closed window</span></li><li><a href="gallery/index.html#ProofStrip">ProofStrip</a><span>Mechanics as proof: true by definition, no invented stats</span></li><li><a href="gallery/index.html#SiteFooter">SiteFooter</a><span>Footer with the legal fine print</span></li><li><a href="gallery/index.html#SiteHero">SiteHero</a><span>The live desk hero</span></li><li><a href="gallery/index.html#SiteNav">SiteNav</a><span>practiceos.site navigation</span></li></ul></div>
+</section>
+</main>
+</body>
+</html>

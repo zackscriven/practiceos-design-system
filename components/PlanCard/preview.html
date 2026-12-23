@@ -1,4 +1,4 @@
-<!-- @dsCard group="Metering" height=900 width=1280 subtitle="The ladder: six plans, one number that changes" -->
+<!-- @dsCard group="Metering" height=470 width=1280 subtitle="One plan: name, price, who it is for. Featured, plain and from-price" -->
 <!doctype html>
 <html>
 <head><meta charset="utf-8"><title>PlanCard — preview</title>
@@ -9,7 +9,7 @@
 var P=window.PracticeOS,h=React.createElement,D=P.demo;
 function row(items,st){return h('div',{className:'pos-row',style:st},items)}
 ReactDOM.createRoot(document.getElementById('root')).render(
-h('div',{className:'pos-pad'},h(P.Ladder,{plans:D.plans}))
+h('div',{className:'pos-pad'},h(P.Ladder,{plans:[D.plans[1],D.plans[3],Object.assign({},D.plans[4],{featured:true})]}))
 );
 </script>
 </body>

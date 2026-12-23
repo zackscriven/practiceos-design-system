@@ -5,24 +5,31 @@ const React = window.React;
 const asLink = (l) => (typeof l === 'string' ? { label: l, href: '#' } : l);
 
 export function SiteNav({ links = ['Pricing', 'How it works', 'Use cases', 'FAQ', 'Docs'], current, onStart, home = '#' }) {
+  const [open, setOpen] = React.useState(false);
+  const items = links.map(asLink);
   return (
     <div className="pos-site">
-      <nav className="pos-wrap pos-sitenav" aria-label="Main">
+      <nav className="pos-wrap pos-sitenav" aria-label="Main" onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
         <Logo size="sm" href={home} />
         <ul className="pos-sitenav__links">
-          {links.map(asLink).map((l) => <li key={l.label}><a href={l.href} aria-current={current === l.label ? 'page' : undefined}>{l.label}</a></li>)}
+          {items.map((l) => <li key={l.label}><a href={l.href} aria-current={current === l.label ? 'page' : undefined}>{l.label}</a></li>)}
         </ul>
         <div className="pos-sitenav__end">
           <span className="pos-sitenav__login"><Button variant="quiet">Log in</Button></span>
           <Button variant="primary" onClick={onStart}>Start free</Button>
-          <span className="pos-sitenav__menu"><Button variant="secondary" size="sm" aria-haspopup="dialog">Menu</Button></span>
+          <span className="pos-sitenav__menu"><Button variant="secondary" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</Button></span>
         </div>
+        {open && (
+          <ul className="pos-sitenav__sheet">
+            {items.concat({ label: 'Log in', href: '#' }).map((l) => <li key={l.label}><a href={l.href} aria-current={current === l.label ? 'page' : undefined} onClick={() => setOpen(false)}>{l.label}</a></li>)}
+          </ul>
+        )}
       </nav>
     </div>
   );
 }
 
-export function SiteHero({ kicker = 'PracticeOS · the operating layer', title, lede, primary = 'Start free', secondary = 'See plans', fine, aside, windows, stageHeight = 520 }) {
+export function SiteHero({ kicker = 'PracticeOS · the operating layer', title, lede, primary = 'Start free', secondary = 'See plans', onPrimary, onSecondary, fine, aside, windows, stageHeight = 520 }) {
   return (
     <div className="pos-site">
       <section className="pos-wrap pos-hero">
@@ -30,7 +37,7 @@ export function SiteHero({ kicker = 'PracticeOS · the operating layer', title, 
           <Kicker tone="signal" pip>{kicker}</Kicker>
           <h1>{title}</h1>
           <p className="pos-hero__lede">{lede}</p>
-          <div className="pos-row"><Button variant="primary" size="lg">{primary}</Button><Button variant="secondary" size="lg">{secondary}</Button></div>
+          <div className="pos-row"><Button variant="primary" size="lg" onClick={onPrimary}>{primary}</Button><Button variant="secondary" size="lg" onClick={onSecondary}>{secondary}</Button></div>
           {fine && <div className="pos-hero__fine"><Kicker>{fine}</Kicker></div>}
           {aside && <p className="pos-hero__aside">{aside}</p>}
         </div>

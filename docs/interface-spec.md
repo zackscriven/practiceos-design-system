@@ -95,7 +95,7 @@ The first time someone signs in, open **Start here** focused, on top of the desk
 
 1. **Hero** (`SiteHero` + `LiveDesk`): kicker, "Your practice's growth, on one desk.", a one-paragraph lede, "Start free" and "See plans", the mono line "NO CARD · FREE MINUTES NEVER EXPIRE", and the italic aside. On the right, three real windows (one per layer) that visitors can drag.
 2. **Proof strip:** mechanics that are true by definition, or numbers that can be shown publicly. Never invented.
-3. **Plans:** the ladder (`PlanCard` ×6, Growth framed as "Most chosen"), then a line to Enterprise: "Need more? Talk to us."
+3. **Plans:** `PlanFamilies`, one row per product family, then one line with no price: "Need more? Talk to us."
 4. **Add-ons:** one line per add-on and a pointer to Pricing.
 5. **Pace, in plain words:** two sentences and a link to the FAQ.
 6. **Use cases:** numbered stories with filters.
@@ -110,7 +110,7 @@ The first time someone signs in, open **Start here** focused, on top of the desk
 
 | Page | Contents |
 |---|---|
-| Pricing | The six plans, add-ons with their unit rate, the Enterprise block, a pace explainer, and "Start on the free plan" |
+| Pricing | The plans by product family, one "Talk to us" line, add-ons with their unit rate, a pace explainer, and "Start on the free plan" |
 | How it works | Three steps, a diagram of where work comes in and goes out, ways to plug in |
 | Use cases | Story cards (name, role, one-line outcome, tags), filters by product and workflow, "Share your story" |
 | FAQ | Searchable, chips by topic (Minutes, Pace, Plans, Privacy) |

@@ -1,5 +1,5 @@
 import { Button, Kicker, ChoiceGroup } from './core.jsx';
-import { StatGrid, UsageChart, PlanStrip, ProductPanels, PRODUCT_TABS, Receipt, Box, KeyRow, MemberRow, StartHere, CodeBox, Steps, Ladder, sampleUsage } from './data.jsx';
+import { StatGrid, UsageChart, PlanStrip, ProductPanels, PRODUCT_TABS, Receipt, Box, KeyRow, MemberRow, StartHere, CodeBox, Steps, PlanFamilies, sampleUsage } from './data.jsx';
 const React = window.React;
 
 /* Demo fixtures for previews and showcase pages. Sample content only: every figure is a placeholder or labelled SAMPLE DATA. */
@@ -22,14 +22,25 @@ const ceHow = {
 };
 const plan = { plan: 'Free', note: 'FREE MINUTES NEVER EXPIRE · A PLAN ADDS A MONTHLY GRANT' };
 
-const plans = [
-  { name: 'Free', price: '$0', per: '', unit: 'XX MIN · ONE TIME', who: 'Try every window. No card.', points: ['Free minutes never expire', 'Every window on your desk', 'Upgrade when you need to'], cta: 'Start free' },
-  { name: 'Starter', price: '$XX', unit: 'XXX MIN / MONTH', who: 'A solo practice on a budget.', points: ['Monthly minute grant', 'Weekly call replays', 'Add-ons by the minute'] },
-  { name: 'Growth', price: '$XX', unit: 'X,XXX MIN / MONTH', who: 'A practice that publishes every week.', points: ['Bigger grant, faster pace', 'Live seat on the weekly call', 'Priority edit queue'], featured: true },
-  { name: 'Scale', price: '$XXX', unit: 'XX,XXX MIN / MONTH', who: 'Several programs running at once.', points: ['Team seats', 'Higher 5-hour pace', 'Priority edit queue'] },
-  { name: 'Max', price: '$XXX', unit: 'XX,XXX MIN / MONTH', who: 'Heavy content and long hours.', points: ['Highest pace', 'Priority edits', 'Longest weekly cap'] },
-  { name: 'Enterprise', price: 'Custom', per: '', unit: 'UNLIMITED · FAIR PACE', who: 'Daily content and a custom setup, on contract.', points: ['Custom pace windows', 'Dedicated producer', 'Quoted per contract'], cta: 'Talk to us' },
+const families = [
+  { name: 'Therapist Websites', lede: 'A site of your own, with or without us looking after it.', plans: [
+    { name: 'Free website', price: '$0', per: '', who: 'A therapist who needs a home online.', points: ['Hosted on a PracticeOS subdomain'], cta: 'Start free' },
+    { name: 'Managed website', price: '$XX', prefix: 'FROM', who: 'A therapist who wants it looked after.', points: ['We manage the site for you', 'Month to month'] },
+  ] },
+  { name: 'PracticeOS Platform', lede: 'Your own PracticeOS account, for running the front office.', plans: [
+    { name: 'PracticeOS Platform', price: '$XX', prefix: 'FROM', who: 'A practice that wants everything in one place.', points: ['Contacts, booking and follow-up', 'Texts, calls and AI features billed as you use them', 'Month to month'] },
+  ] },
+  { name: 'Content Engine, self-service', lede: 'You make the clips. Exploring is free; minutes are charged only for finished work.', plans: [
+    { name: 'Starter', price: '$XX', unit: 'XXX MIN / MONTH', who: 'Someone starting to publish.', points: ['Monthly minute grant', 'Add-ons by the minute'] },
+    { name: 'Pro', price: '$XX', unit: 'X,XXX MIN / MONTH', who: 'Someone who publishes every week.', points: ['Bigger grant, faster pace', 'Add-ons by the minute'] },
+  ] },
+  { name: 'Managed by us', lede: 'We build it, make it and run it with you.', plans: [
+    { name: 'Growth', price: '$XXX', who: 'A practice that wants more of the right clients.', points: ['Website, landing pages and ad setup', 'Automated intake and follow-up', 'Weekly growth session', 'Ad spend is paid straight to the platforms'] },
+    { name: 'Studio', price: '$XXX', who: 'People who would rather record than edit.', points: ['Managed Content Engine', '12 posts a month, cut, captioned and scheduled', '1 hour of remote production support a month', 'You own the content'] },
+    { name: 'Max', price: '$XXX', who: 'Weekly content, with growth included.', points: ['Weekly production', 'Unlimited edits, posts and revisions', 'Email marketing', 'Everything in Growth'] },
+  ] },
 ];
+const plans = families.reduce((all, f) => all.concat(f.plans), []);
 
 const paceMeters = [
   { label: 'Clips · 5-hour window', used: 6, limit: 20 },
@@ -134,7 +145,7 @@ function Account(tab) {
 
 function Core(tab) {
   if (tab === 'Usage') return <UsageChart data={usage} sample />;
-  if (tab === 'Plans') return <Ladder plans={plans.slice(0, 3)} />;
+  if (tab === 'Plans') return <PlanFamilies families={families} contact="Need more? Talk to us." />;
   return (
     <div className="pos-col">
       <div className="pos-col" style={{ gap: 4 }}><span className="heading">Welcome back.</span><span className="pos-field__hint">Here's where your minutes went this period.</span></div>
@@ -182,7 +193,7 @@ const resources = [
 
 export const demo = {
   hero, proof, howSteps, ways, resources,
-  usage, usage2, ceStats, ceHow, plan, plans, paceMeters, minutesParts, faq,
+  usage, usage2, ceStats, ceHow, plan, plans, families, paceMeters, minutesParts, faq,
   pace: { meters: paceMeters, resetsIn: '4 h 32 m' },
   minutes: { parts: minutesParts },
   account: { initials: 'AQ', email: 'avery@yourpractice.com' },

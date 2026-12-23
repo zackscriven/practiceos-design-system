@@ -1,17 +1,17 @@
-# Migrating from the Private Practice Collective design system
+# Migrating to PracticeOS
 
-PracticeOS is a fork that outgrew its parent. The old repository, `zackscriven/PPC-Design-System`, is an archive. Nothing here imports from it or links to it, and it should not be used to build anything new.
+PracticeOS replaced an earlier brand system. The old repository, `zackscriven/PPC-Design-System`, is an archive. Nothing here imports from it or links to it, and it should not be used to build anything new.
 
 ## What went away
 
 | Retired | Use instead |
 |---|---|
-| The framed-P lockup and the Private Practice CRM lockups | `assets/logos/` and the `Logo` component |
-| The "Private Practice CRM" name | PracticeOS, one word |
+| The framed-P lockup and every CRM lockup | `assets/logos/` and the `Logo` component |
+| The old CRM product name | PracticeOS, one word |
 | Playfair Display, including the italic aside | Nunito italic (`aside`) |
 | Cream surfaces and the white-dominant marketing rule | Ink by default, Paper for long reading |
 | The five content-pillar accent colours | Signal and Accent from the token file |
-| The old `PPC` tokens | `tokens/tokens.json`, generated to `tokens/tokens.css` |
+| The old tokens | `tokens/tokens.json`, generated to `tokens/tokens.css` |
 
 ## What carried over
 
@@ -20,9 +20,9 @@ Plum, Peach, Mauve and Soft Blush. The peach-framed soft square. Nunito. The voi
 ## What is new
 
 - A standalone token file with two themes, Ink and Paper.
-- More than forty React components, bundled to one file, with previews.
+- Forty React component previews, bundled to one file, with previews.
 - The desk: the app console, with its window system, layer bar, Stack, command line, Pace and Minutes.
-- Templates for the console and the sales site (`app/`, `site/`), and the plan ladder as config.
+- Templates for the console and the sales site (`app/`, `site/`), and the plans as config.
 
 ## Moving a project over
 

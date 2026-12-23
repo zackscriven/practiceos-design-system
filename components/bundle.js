@@ -406,6 +406,7 @@
     MemberRow: () => MemberRow,
     PRODUCT_TABS: () => PRODUCT_TABS,
     PlanCard: () => PlanCard,
+    PlanFamilies: () => PlanFamilies,
     PlanStrip: () => PlanStrip,
     ProductPanels: () => ProductPanels,
     Receipt: () => Receipt,
@@ -493,11 +494,14 @@
   function PlanStrip({ plan: plan2 = "Free", note = "FREE MINUTES NEVER EXPIRE", cta = "See plans", onCta }) {
     return /* @__PURE__ */ React3.createElement("div", { className: "pos-planstrip" }, /* @__PURE__ */ React3.createElement(Kicker, null, "Your plan"), /* @__PURE__ */ React3.createElement("span", { className: "pos-planstrip__name" }, plan2), /* @__PURE__ */ React3.createElement("span", { className: "pos-planstrip__note" }, note), /* @__PURE__ */ React3.createElement(Button, { variant: "secondary", size: "sm", onClick: onCta }, cta));
   }
-  function PlanCard({ name, price, per = "/ MO", unit, who, points = [], cta = "Choose plan", ctaVariant, featured, featuredLabel = "Most chosen", onCta }) {
-    return /* @__PURE__ */ React3.createElement("article", { className: "pos-plan", "data-featured": featured ? "true" : void 0 }, featured ? /* @__PURE__ */ React3.createElement(Kicker, { tone: "text", pip: "accent" }, featuredLabel) : /* @__PURE__ */ React3.createElement(Kicker, null, " "), /* @__PURE__ */ React3.createElement("h3", { className: "pos-plan__name" }, name), /* @__PURE__ */ React3.createElement("div", { className: "pos-plan__price" }, /* @__PURE__ */ React3.createElement("b", null, price), per && /* @__PURE__ */ React3.createElement("span", null, per)), unit && /* @__PURE__ */ React3.createElement("div", { className: "pos-plan__unit" }, unit), who && /* @__PURE__ */ React3.createElement("p", { className: "pos-plan__who" }, who), /* @__PURE__ */ React3.createElement("ul", { className: "pos-plan__list" }, points.map((p) => /* @__PURE__ */ React3.createElement("li", { key: p }, p))), /* @__PURE__ */ React3.createElement(Button, { variant: ctaVariant || (featured ? "primary" : "secondary"), onClick: onCta }, cta));
+  function PlanCard({ name, price, prefix, per = "/ MO", unit, who, points = [], cta = "Choose plan", ctaVariant, featured, featuredLabel = "Most chosen", onCta }) {
+    return /* @__PURE__ */ React3.createElement("article", { className: "pos-plan", "data-featured": featured ? "true" : void 0 }, featured && /* @__PURE__ */ React3.createElement(Kicker, { tone: "text", pip: "accent" }, featuredLabel), /* @__PURE__ */ React3.createElement("h3", { className: "pos-plan__name" }, name), /* @__PURE__ */ React3.createElement("div", { className: "pos-plan__price" }, prefix && /* @__PURE__ */ React3.createElement("span", null, prefix), /* @__PURE__ */ React3.createElement("b", null, price), per && /* @__PURE__ */ React3.createElement("span", null, per)), unit && /* @__PURE__ */ React3.createElement("div", { className: "pos-plan__unit" }, unit), who && /* @__PURE__ */ React3.createElement("p", { className: "pos-plan__who" }, who), /* @__PURE__ */ React3.createElement("ul", { className: "pos-plan__list" }, points.map((p) => /* @__PURE__ */ React3.createElement("li", { key: p }, p))), /* @__PURE__ */ React3.createElement(Button, { variant: ctaVariant || (featured ? "primary" : "secondary"), onClick: onCta }, cta));
   }
   function Ladder({ plans: plans2 }) {
     return /* @__PURE__ */ React3.createElement("div", { className: "pos-ladder" }, plans2.map((p) => /* @__PURE__ */ React3.createElement(PlanCard, { key: p.name, ...p })));
+  }
+  function PlanFamilies({ families: families2, contact }) {
+    return /* @__PURE__ */ React3.createElement("div", { className: "pos-families" }, families2.map((f) => /* @__PURE__ */ React3.createElement("section", { key: f.name, className: "pos-family", "aria-label": f.name }, /* @__PURE__ */ React3.createElement("header", { className: "pos-family__head" }, /* @__PURE__ */ React3.createElement("h3", null, f.name), f.lede && /* @__PURE__ */ React3.createElement("p", null, f.lede)), /* @__PURE__ */ React3.createElement(Ladder, { plans: f.plans }))), contact && /* @__PURE__ */ React3.createElement("p", { className: "pos-family__contact" }, contact));
   }
   function UnitSlider({ label = "Content Engine minutes", steps = [100, 250, 500, 1e3, 2500, 5e3], defaultIndex = 2, unit = "MIN / MONTH", price = () => "$XX / MO", locked = false, lockedText = "Choose a plan first", cta = "Add to plan", onCta }) {
     const [i, setI] = React3.useState(defaultIndex);
@@ -587,10 +591,14 @@
   var React4 = window.React;
   var asLink = (l) => typeof l === "string" ? { label: l, href: "#" } : l;
   function SiteNav({ links = ["Pricing", "How it works", "Use cases", "FAQ", "Docs"], current, onStart, home = "#" }) {
-    return /* @__PURE__ */ React4.createElement("div", { className: "pos-site" }, /* @__PURE__ */ React4.createElement("nav", { className: "pos-wrap pos-sitenav", "aria-label": "Main" }, /* @__PURE__ */ React4.createElement(Logo, { size: "sm", href: home }), /* @__PURE__ */ React4.createElement("ul", { className: "pos-sitenav__links" }, links.map(asLink).map((l) => /* @__PURE__ */ React4.createElement("li", { key: l.label }, /* @__PURE__ */ React4.createElement("a", { href: l.href, "aria-current": current === l.label ? "page" : void 0 }, l.label)))), /* @__PURE__ */ React4.createElement("div", { className: "pos-sitenav__end" }, /* @__PURE__ */ React4.createElement("span", { className: "pos-sitenav__login" }, /* @__PURE__ */ React4.createElement(Button, { variant: "quiet" }, "Log in")), /* @__PURE__ */ React4.createElement(Button, { variant: "primary", onClick: onStart }, "Start free"), /* @__PURE__ */ React4.createElement("span", { className: "pos-sitenav__menu" }, /* @__PURE__ */ React4.createElement(Button, { variant: "secondary", size: "sm", "aria-haspopup": "dialog" }, "Menu")))));
+    const [open, setOpen] = React4.useState(false);
+    const items = links.map(asLink);
+    return /* @__PURE__ */ React4.createElement("div", { className: "pos-site" }, /* @__PURE__ */ React4.createElement("nav", { className: "pos-wrap pos-sitenav", "aria-label": "Main", onKeyDown: (e) => {
+      if (e.key === "Escape") setOpen(false);
+    } }, /* @__PURE__ */ React4.createElement(Logo, { size: "sm", href: home }), /* @__PURE__ */ React4.createElement("ul", { className: "pos-sitenav__links" }, items.map((l) => /* @__PURE__ */ React4.createElement("li", { key: l.label }, /* @__PURE__ */ React4.createElement("a", { href: l.href, "aria-current": current === l.label ? "page" : void 0 }, l.label)))), /* @__PURE__ */ React4.createElement("div", { className: "pos-sitenav__end" }, /* @__PURE__ */ React4.createElement("span", { className: "pos-sitenav__login" }, /* @__PURE__ */ React4.createElement(Button, { variant: "quiet" }, "Log in")), /* @__PURE__ */ React4.createElement(Button, { variant: "primary", onClick: onStart }, "Start free"), /* @__PURE__ */ React4.createElement("span", { className: "pos-sitenav__menu" }, /* @__PURE__ */ React4.createElement(Button, { variant: "secondary", size: "sm", "aria-expanded": open, onClick: () => setOpen(!open) }, open ? "Close" : "Menu"))), open && /* @__PURE__ */ React4.createElement("ul", { className: "pos-sitenav__sheet" }, items.concat({ label: "Log in", href: "#" }).map((l) => /* @__PURE__ */ React4.createElement("li", { key: l.label }, /* @__PURE__ */ React4.createElement("a", { href: l.href, "aria-current": current === l.label ? "page" : void 0, onClick: () => setOpen(false) }, l.label))))));
   }
-  function SiteHero({ kicker = "PracticeOS · the operating layer", title, lede, primary = "Start free", secondary = "See plans", fine, aside, windows, stageHeight = 520 }) {
-    return /* @__PURE__ */ React4.createElement("div", { className: "pos-site" }, /* @__PURE__ */ React4.createElement("section", { className: "pos-wrap pos-hero" }, /* @__PURE__ */ React4.createElement("div", null, /* @__PURE__ */ React4.createElement(Kicker, { tone: "signal", pip: true }, kicker), /* @__PURE__ */ React4.createElement("h1", null, title), /* @__PURE__ */ React4.createElement("p", { className: "pos-hero__lede" }, lede), /* @__PURE__ */ React4.createElement("div", { className: "pos-row" }, /* @__PURE__ */ React4.createElement(Button, { variant: "primary", size: "lg" }, primary), /* @__PURE__ */ React4.createElement(Button, { variant: "secondary", size: "lg" }, secondary)), fine && /* @__PURE__ */ React4.createElement("div", { className: "pos-hero__fine" }, /* @__PURE__ */ React4.createElement(Kicker, null, fine)), aside && /* @__PURE__ */ React4.createElement("p", { className: "pos-hero__aside" }, aside)), windows && /* @__PURE__ */ React4.createElement(LiveDesk, { windows, height: stageHeight })));
+  function SiteHero({ kicker = "PracticeOS · the operating layer", title, lede, primary = "Start free", secondary = "See plans", onPrimary, onSecondary, fine, aside, windows, stageHeight = 520 }) {
+    return /* @__PURE__ */ React4.createElement("div", { className: "pos-site" }, /* @__PURE__ */ React4.createElement("section", { className: "pos-wrap pos-hero" }, /* @__PURE__ */ React4.createElement("div", null, /* @__PURE__ */ React4.createElement(Kicker, { tone: "signal", pip: true }, kicker), /* @__PURE__ */ React4.createElement("h1", null, title), /* @__PURE__ */ React4.createElement("p", { className: "pos-hero__lede" }, lede), /* @__PURE__ */ React4.createElement("div", { className: "pos-row" }, /* @__PURE__ */ React4.createElement(Button, { variant: "primary", size: "lg", onClick: onPrimary }, primary), /* @__PURE__ */ React4.createElement(Button, { variant: "secondary", size: "lg", onClick: onSecondary }, secondary)), fine && /* @__PURE__ */ React4.createElement("div", { className: "pos-hero__fine" }, /* @__PURE__ */ React4.createElement(Kicker, null, fine)), aside && /* @__PURE__ */ React4.createElement("p", { className: "pos-hero__aside" }, aside)), windows && /* @__PURE__ */ React4.createElement(LiveDesk, { windows, height: stageHeight })));
   }
   function Section({ id, kicker, title, lede, children }) {
     return /* @__PURE__ */ React4.createElement("div", { className: "pos-site" }, /* @__PURE__ */ React4.createElement("section", { id, className: "pos-wrap pos-section" }, (kicker || title) && /* @__PURE__ */ React4.createElement("header", { className: "pos-section__head" }, kicker && /* @__PURE__ */ React4.createElement(Kicker, { tone: "signal" }, kicker), title && /* @__PURE__ */ React4.createElement("h2", null, title), lede && /* @__PURE__ */ React4.createElement("p", null, lede)), children));
@@ -642,14 +650,25 @@
     ]
   };
   var plan = { plan: "Free", note: "FREE MINUTES NEVER EXPIRE · A PLAN ADDS A MONTHLY GRANT" };
-  var plans = [
-    { name: "Free", price: "$0", per: "", unit: "XX MIN · ONE TIME", who: "Try every window. No card.", points: ["Free minutes never expire", "Every window on your desk", "Upgrade when you need to"], cta: "Start free" },
-    { name: "Starter", price: "$XX", unit: "XXX MIN / MONTH", who: "A solo practice on a budget.", points: ["Monthly minute grant", "Weekly call replays", "Add-ons by the minute"] },
-    { name: "Growth", price: "$XX", unit: "X,XXX MIN / MONTH", who: "A practice that publishes every week.", points: ["Bigger grant, faster pace", "Live seat on the weekly call", "Priority edit queue"], featured: true },
-    { name: "Scale", price: "$XXX", unit: "XX,XXX MIN / MONTH", who: "Several programs running at once.", points: ["Team seats", "Higher 5-hour pace", "Priority edit queue"] },
-    { name: "Max", price: "$XXX", unit: "XX,XXX MIN / MONTH", who: "Heavy content and long hours.", points: ["Highest pace", "Priority edits", "Longest weekly cap"] },
-    { name: "Enterprise", price: "Custom", per: "", unit: "UNLIMITED · FAIR PACE", who: "Daily content and a custom setup, on contract.", points: ["Custom pace windows", "Dedicated producer", "Quoted per contract"], cta: "Talk to us" }
+  var families = [
+    { name: "Therapist Websites", lede: "A site of your own, with or without us looking after it.", plans: [
+      { name: "Free website", price: "$0", per: "", who: "A therapist who needs a home online.", points: ["Hosted on a PracticeOS subdomain"], cta: "Start free" },
+      { name: "Managed website", price: "$XX", prefix: "FROM", who: "A therapist who wants it looked after.", points: ["We manage the site for you", "Month to month"] }
+    ] },
+    { name: "PracticeOS Platform", lede: "Your own PracticeOS account, for running the front office.", plans: [
+      { name: "PracticeOS Platform", price: "$XX", prefix: "FROM", who: "A practice that wants everything in one place.", points: ["Contacts, booking and follow-up", "Texts, calls and AI features billed as you use them", "Month to month"] }
+    ] },
+    { name: "Content Engine, self-service", lede: "You make the clips. Exploring is free; minutes are charged only for finished work.", plans: [
+      { name: "Starter", price: "$XX", unit: "XXX MIN / MONTH", who: "Someone starting to publish.", points: ["Monthly minute grant", "Add-ons by the minute"] },
+      { name: "Pro", price: "$XX", unit: "X,XXX MIN / MONTH", who: "Someone who publishes every week.", points: ["Bigger grant, faster pace", "Add-ons by the minute"] }
+    ] },
+    { name: "Managed by us", lede: "We build it, make it and run it with you.", plans: [
+      { name: "Growth", price: "$XXX", who: "A practice that wants more of the right clients.", points: ["Website, landing pages and ad setup", "Automated intake and follow-up", "Weekly growth session", "Ad spend is paid straight to the platforms"] },
+      { name: "Studio", price: "$XXX", who: "People who would rather record than edit.", points: ["Managed Content Engine", "12 posts a month, cut, captioned and scheduled", "1 hour of remote production support a month", "You own the content"] },
+      { name: "Max", price: "$XXX", who: "Weekly content, with growth included.", points: ["Weekly production", "Unlimited edits, posts and revisions", "Email marketing", "Everything in Growth"] }
+    ] }
   ];
+  var plans = families.reduce((all, f) => all.concat(f.plans), []);
   var paceMeters = [
     { label: "Clips · 5-hour window", used: 6, limit: 20 },
     { label: "Edit minutes · 7-day window", used: 140, limit: 600, unit: "MIN" }
@@ -702,7 +721,7 @@
   }
   function Core(tab) {
     if (tab === "Usage") return /* @__PURE__ */ React5.createElement(UsageChart, { data: usage, sample: true });
-    if (tab === "Plans") return /* @__PURE__ */ React5.createElement(Ladder, { plans: plans.slice(0, 3) });
+    if (tab === "Plans") return /* @__PURE__ */ React5.createElement(PlanFamilies, { families, contact: "Need more? Talk to us." });
     return /* @__PURE__ */ React5.createElement("div", { className: "pos-col" }, /* @__PURE__ */ React5.createElement("div", { className: "pos-col", style: { gap: 4 } }, /* @__PURE__ */ React5.createElement("span", { className: "heading" }, "Welcome back."), /* @__PURE__ */ React5.createElement("span", { className: "pos-field__hint" }, "Here's where your minutes went this period.")), /* @__PURE__ */ React5.createElement(StatGrid, { stats: [{ label: "Minutes left", value: "412", unit: "MIN", note: "Never expire" }, { label: "Used this period", value: "252", unit: "MIN", note: "+31 since Monday", tone: "signal" }] }), /* @__PURE__ */ React5.createElement("div", { className: "pos-list" }, [["Content Engine", "188 MIN"], ["Growth System", "64 MIN"]].map(([n, m]) => /* @__PURE__ */ React5.createElement("div", { key: n, className: "pos-keyrow", style: { gridTemplateColumns: "1fr auto" } }, /* @__PURE__ */ React5.createElement("span", { className: "pos-keyrow__name" }, n), /* @__PURE__ */ React5.createElement("span", { className: "pos-meter__value" }, m)))), /* @__PURE__ */ React5.createElement(PlanStrip, { ...plan }));
   }
   var product = (over) => (tab) => /* @__PURE__ */ React5.createElement(ProductPanels, { tab, stats: ceStats, usage, plan, pricing: { locked: true, slider: { label: over.unitLabel } }, how: ceHow, ...over });
@@ -748,6 +767,7 @@
     ceHow,
     plan,
     plans,
+    families,
     paceMeters,
     minutesParts,
     faq,
@@ -786,6 +806,7 @@
     ResourcesBody: () => ResourcesBody,
     TRIBUTE_URL: () => TRIBUTE_URL,
     consoleWindows: () => consoleWindows,
+    familiesFromConfig: () => familiesFromConfig,
     plansFromConfig: () => plansFromConfig
   });
   var React6 = window.React;
@@ -814,20 +835,22 @@
     ];
   }
   var money = (n) => n === null || n === void 0 ? "$XX" : "$" + Number(n).toLocaleString("en-US");
+  var toCard = (p) => ({
+    name: p.name,
+    price: p.price === "custom" ? "Custom" : money(p.price),
+    prefix: p.from ? "FROM" : void 0,
+    per: p.price === "custom" || p.price === 0 ? "" : p.per || "/ MO",
+    unit: p.unit,
+    who: p.who,
+    points: p.points || [],
+    cta: p.cta,
+    featured: !!p.featured
+  });
+  function familiesFromConfig(cfg) {
+    return (cfg && cfg.families || []).map((f) => ({ name: f.name, lede: f.lede, plans: f.plans.map(toCard) }));
+  }
   function plansFromConfig(cfg) {
-    return (cfg && cfg.plans ? cfg.plans : []).map((p) => {
-      const custom = p.price === "custom";
-      return {
-        name: p.name,
-        price: custom ? "Custom" : money(p.price),
-        per: custom || p.price === 0 ? "" : p.per || "/ MO",
-        unit: p.unit,
-        who: p.who,
-        points: p.points || [],
-        cta: p.cta,
-        featured: !!p.featured
-      };
-    });
+    return familiesFromConfig(cfg).reduce((all, f) => all.concat(f.plans), []);
   }
 
   // components/src/index.jsx
