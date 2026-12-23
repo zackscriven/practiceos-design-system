@@ -46,7 +46,8 @@ const cards = fs.readdirSync(compDir, { withFileTypes: true })
     return { name: d.name, html, group: get('group') || 'Brand', height: Number(get('height')) || 300, width: Number(get('width')) || 960, subtitle: decode(get('subtitle')) };
   });
 const inject = '<link rel="stylesheet" href="../tokens/tokens.css"><link rel="stylesheet" href="../components/bundle.css">'
-  + '<script src="../vendor/react.production.min.js"><\/script><script src="../vendor/react-dom.production.min.js"><\/script><script src="../components/bundle.js"><\/script>';
+  + '<script src="../vendor/react.production.min.js"><\/script><script src="../vendor/react-dom.production.min.js"><\/script><script src="../components/bundle.js"><\/script>'
+  + '<script>addEventListener("message",function(e){if(e.source===parent&&e.data&&/^(ink|paper)$/.test(e.data.theme))document.documentElement.setAttribute("data-theme",e.data.theme)})<\/script>';
 const doc = (html) => /<head[\s>]/i.test(html)
   ? html.replace(/<\/head>/i, inject + '</head>').replace(/<html(?![^>]*data-theme)/i, '<html data-theme="ink"')
   : '<!doctype html><html data-theme="ink"><head><meta charset="utf-8">' + inject + '</head><body>' + html + '</body></html>';
@@ -54,7 +55,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const order = ['Brand', 'Actions', 'Inputs', 'Desk', 'Windows', 'Metering', 'Site'];
 const groups = [...new Set([...order, ...cards.map((c) => c.group)])].filter((g) => cards.some((c) => c.group === g));
 const section = (g) => `<section><h2>${g}</h2><div class="grid">${cards.filter((c) => c.group === g).map((c) =>
-  `<figure style="--w:${c.width}px"><figcaption><b>${c.name}</b><span>${esc(c.subtitle || '')}</span></figcaption>` +
+  `<figure id="${c.name}" style="--w:${c.width}px"><figcaption><b>${c.name}</b><span>${esc(c.subtitle || '')}</span></figcaption>` +
   `<iframe title="${c.name}" loading="lazy" style="height:${c.height}px" srcdoc="${esc(doc(c.html))}"></iframe></figure>`).join('')}</div></section>`;
 const page = `<!doctype html>
 <html lang="en" data-theme="ink">
@@ -91,8 +92,10 @@ ${groups.map(section).join('\n')}
     var next = document.documentElement.getAttribute('data-theme') === 'ink' ? 'paper' : 'ink';
     document.documentElement.setAttribute('data-theme', next);
     e.target.textContent = next === 'ink' ? 'Show Paper' : 'Show Ink';
-    document.querySelectorAll('iframe').forEach(function (f) { try { f.contentDocument.documentElement.setAttribute('data-theme', next); } catch (err) {} });
+    document.querySelectorAll('iframe').forEach(function (f) { f.contentWindow.postMessage({ theme: next }, '*'); });
   });
+  /* Previews load as they scroll into view, so tell each one the theme when it arrives. */
+  document.querySelectorAll('iframe').forEach(function (f) { f.addEventListener('load', function () { f.contentWindow.postMessage({ theme: document.documentElement.getAttribute('data-theme') }, '*'); }); });
 </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # PlanCard
 
-One rung of the ladder: name, price, the one number that changes, who it's for, three points, one button.
+One plan: name, price, who it's for, a few points, one button. `unit` adds the minute grant on metered plans; `prefix` adds a word such as FROM.
 
-- `featured` draws the peach inner frame and the "Most chosen" kicker. Only one card is featured.
+- `featured` draws the peach inner frame and the "Most chosen" kicker. Feature at most one card, and only when it is true.
 - Prices come from plan config; in system assets use `$XX`.
-- `Ladder` lays out the six cards, three per row on the sales site.
+- `Ladder` lays cards out in a row. `PlanFamilies` groups rows by product family; the sales site uses that.

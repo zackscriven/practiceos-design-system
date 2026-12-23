@@ -22,7 +22,7 @@ PracticeOS's console is modelled on the way MoltSets presented itself: a desktop
 | Pay only for what is delivered | Charged only for finished work, free when nothing is made |
 | Try before you pay | Free to explore, pay to render |
 | A fair-use limit as a rolling window | Pace, a cooldown that is never charged |
-| A free tier and a short ladder | Free plus five rungs and an Enterprise contract. Three price points match theirs, on purpose |
+| A free tier and a short ladder | Free to start, then plans grouped by product family |
 | A terminal-style 404 | A closed window: `open /the-path` |
 
 ## What we did not take

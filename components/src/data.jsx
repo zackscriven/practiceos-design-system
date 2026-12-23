@@ -138,12 +138,12 @@ export function PlanStrip({ plan = 'Free', note = 'FREE MINUTES NEVER EXPIRE', c
   );
 }
 
-export function PlanCard({ name, price, per = '/ MO', unit, who, points = [], cta = 'Choose plan', ctaVariant, featured, featuredLabel = 'Most chosen', onCta }) {
+export function PlanCard({ name, price, prefix, per = '/ MO', unit, who, points = [], cta = 'Choose plan', ctaVariant, featured, featuredLabel = 'Most chosen', onCta }) {
   return (
     <article className="pos-plan" data-featured={featured ? 'true' : undefined}>
-      {featured ? <Kicker tone="text" pip="accent">{featuredLabel}</Kicker> : <Kicker>&nbsp;</Kicker>}
+      {featured && <Kicker tone="text" pip="accent">{featuredLabel}</Kicker>}
       <h3 className="pos-plan__name">{name}</h3>
-      <div className="pos-plan__price"><b>{price}</b>{per && <span>{per}</span>}</div>
+      <div className="pos-plan__price">{prefix && <span>{prefix}</span>}<b>{price}</b>{per && <span>{per}</span>}</div>
       {unit && <div className="pos-plan__unit">{unit}</div>}
       {who && <p className="pos-plan__who">{who}</p>}
       <ul className="pos-plan__list">{points.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -153,6 +153,19 @@ export function PlanCard({ name, price, per = '/ MO', unit, who, points = [], ct
 }
 export function Ladder({ plans }) {
   return <div className="pos-ladder">{plans.map((p) => <PlanCard key={p.name} {...p} />)}</div>;
+}
+export function PlanFamilies({ families, contact }) {
+  return (
+    <div className="pos-families">
+      {families.map((f) => (
+        <section key={f.name} className="pos-family" aria-label={f.name}>
+          <header className="pos-family__head"><h3>{f.name}</h3>{f.lede && <p>{f.lede}</p>}</header>
+          <Ladder plans={f.plans} />
+        </section>
+      ))}
+      {contact && <p className="pos-family__contact">{contact}</p>}
+    </div>
+  );
 }
 
 /* ---------- Unit slider (add-ons sold per minute) ---------- */

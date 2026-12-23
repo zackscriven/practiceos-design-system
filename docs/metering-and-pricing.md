@@ -1,6 +1,6 @@
 # Metering and pricing
 
-Everything is metered in one unit the customer can see burning, and every window has an easy way to buy more. A free tier brings almost everyone in. Heavy users move up the ladder because of their usage, not because of a sales call. Prices on this page are **proposed, not locked**. Components never hard-code them: live prices come from plan config (`config/plans.example.json`), and design-system assets show `$XX`.
+Everything is metered in one unit the customer can see burning, and every window has an easy way to buy more. A free tier brings almost everyone in. Heavy users move up because of their usage, not because of a sales call. Prices on this page were **decided on 2026-12-09**, and the managed plan names on 2026-12-11. They are page copy: changing them here never changes billing, checkout or an existing subscription. Components never hard-code them: live prices come from plan config (`config/plans.example.json`), and design-system assets show `$XX`.
 
 ## One unit: minutes
 
@@ -37,31 +37,32 @@ The Minutes chip turns Peach when the balance runs low (the threshold is set in 
 - The chip reads `PACE 18%`. From 80% it turns Peach. At 100% it reads `COOLDOWN 1H 12M` and the work waits. **Waiting is never charged.**
 - The legal name, in the Terms of Service only, is the Fair Use Policy.
 
-| Plan | Short window (5 h) | Weekly cap |
+| Content Engine plan | Short window (5 h) | Weekly cap |
 |---|---|---|
 | Free | 1 rendered clip | TBD |
 | Starter | TBD | TBD |
-| Growth | TBD | TBD |
-| Scale | TBD | TBD |
-| Max | TBD | TBD |
-| Enterprise | custom | custom |
+| Pro | TBD | TBD |
 
 Set these from real costs before launch.
 
-## The ladder (proposed)
+## The plans, by product family
 
-| Plan | Price | Role on the page |
-|---|---|---|
-| Free | $0 | Entry. A small grant of free minutes that never expires. No card. |
-| Starter | $27 / mo | A solo practice on a budget. Gets most people into a paid account. |
-| Growth | $97 / mo | **Most chosen**, framed. |
-| Scale | $497 / mo | Fills the gap: makes $97 feel small and $997 feel reasonable. |
-| Max | $997 / mo | Heavy content and long hours every month. |
-| Enterprise | from about $2,997 / mo, contract | "Talk to us." Unlimited at a fair pace, daily content, custom setup. |
+| Family | Plan | Price | What it is |
+|---|---|---|---|
+| Therapist Websites | Free website | $0 | Hosted on a PracticeOS subdomain. |
+| | Managed website | from $27 / mo | The site, looked after by us. |
+| PracticeOS Platform | PracticeOS Platform | from $97 / mo | Your own account: contacts, booking and follow-up. |
+| Content Engine, self-service | Starter | $27 / mo | A monthly minute grant. |
+| | Pro | $97 / mo | A bigger grant and a faster pace. |
+| Managed by us | Growth | $297 / mo | The Growth System. |
+| | Studio | $497 / mo | The managed Content Engine. |
+| | Max | $997 / mo | Weekly production, with Growth included. Called "Unlimited" until 2026-12-11. |
 
-- Each card shows the one number that changes (minutes a month), a one-line audience, and three points.
+- **Price is never an ID.** Two families have a $27 plan and two have a $97 plan, and they are different products. Always show the family name with the plan.
+- Only Content Engine self-service is metered in minutes on the pricing page. Its minute grants are not set yet, so they stay as `XX`.
+- Anything bigger is one line with no price: "Need more? Talk to us."
 - Monthly plans have no contract and can be cancelled any time from Billing.
-- Free and every rung open every window. What changes is the grant and the pace.
+- Open: what the $27 managed website includes for custom domains, and whether it also removes the Content Engine watermark. Do not promise either.
 
 ## Add-ons
 
@@ -71,7 +72,7 @@ Set these from real costs before launch.
 
 ## Studied, not copied
 
-The shape of this model (one visible unit, charge on finished work, a rolling cooldown instead of a hard wall, a free tier that lets people try before they pay, and a free-plus-paid ladder) comes from how Adam Robinson's MoltSets handled usage. The names, wording, unit and pace numbers are ours. Three of the ladder's price points are the same as theirs, on purpose, as a nod. See [tribute-adam-robinson.md](tribute-adam-robinson.md).
+The shape of this model (one visible unit, charge on finished work, a rolling cooldown instead of a hard wall, a free tier that lets people try before they pay, and free plus paid plans) comes from how Adam Robinson's MoltSets handled usage. The names, wording, unit and pace numbers are ours. See [tribute-adam-robinson.md](tribute-adam-robinson.md).
 
 ## Referral
 
